@@ -338,7 +338,7 @@ details.lg>summary{font-size:14.5px}
 .sw button{border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;cursor:pointer;border:1px solid var(--ge);background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 var(--gh),0 2px 8px var(--gs)}
 .sw button[aria-pressed=true]{background:linear-gradient(180deg,var(--s1),var(--s2));border:1.5px solid light-dark(rgba(95,127,98,.55),rgba(160,200,150,.5));color:var(--ci);font-weight:600}
 svg.lgs{display:block;width:100%;min-width:0;max-width:780px;height:auto;border-radius:18px;background:light-dark(rgba(238,242,236,.7),rgba(35,42,36,.6))}
-svg.lgs text{font:16px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;fill:var(--mute)}
+svg.lgs text{font-family:inherit;font-size:16px;fill:var(--mute)}
 svg.lgs .lv{fill:var(--ci);font-weight:700}
 svg.lgs .hdr{fill:var(--ink);font-weight:700;font-size:15px}
 svg.lgs .cap{font-size:14.5px}
@@ -363,7 +363,7 @@ svg.cv .gd{stroke:var(--mute);stroke-width:1.5}
 svg.cv .ht{stroke:var(--mute);stroke-width:1}
 svg.cv .cn{stroke:light-dark(#9aa697,#5c6a5e);stroke-width:10;fill:none;stroke-linecap:square}
 svg.cv .cn2{fill:light-dark(#c9d1c5,#3a453c)}
-svg.cv .rm{fill:var(--ink);font-size:13px}
+svg.cv .rm{fill:var(--ink);font-size:14px;font-weight:500}
 svg.cv .mk path{stroke:var(--kc);stroke-width:1.6;fill:none}
 svg.cv .mk .ah2{fill:var(--kc);stroke:none}
 svg.cv .mk circle{fill:var(--kc)}
@@ -729,13 +729,13 @@ function drawCov(b){
  for(let x=4;x<150;x+=14)s+=`<path class="ht" d="M${x} 330l-8 10"/>`;for(let x=658;x<780;x+=14)s+=`<path class="ht" d="M${x} 330l-8 10"/>`;
  s+=`<path class="cn" d="M300 120H500M250 120H300M250 120V96M240 220H640M240 220V194M300 120V330M500 120V220M470 220V330M640 220V455M170 330H640M640 240H740M740 240V252M400 330V420M370 110V40H460V110M365 110H465M650 350H730M730 290V402"/>`;
  s+=R2(150,330,25,140)+R2(160,420,490,32)+`<rect class="pit" x="192" y="425" width="88" height="22"/>`+R2(225,452,12,44)+R2(555,452,12,44)+R2(702,402,56,22);
- s+=T(415,60,'水箱','class="rm" text-anchor="middle"')+T(305,100,'屋頂','class="rm" text-anchor="middle"')+T(275,172,'陽台','class="rm" text-anchor="middle"')+T(395,168,'室內','class="rm" text-anchor="middle"')+T(545,308,'室內','class="rm" text-anchor="middle"')+T(607,200,'露台','class="rm" text-anchor="middle"')+T(765,232,'雨遮','class="rm" text-anchor="middle"')+T(210,250,'室外','class="rm" text-anchor="middle"')+T(265,395,'地下室內','class="rm" text-anchor="middle"')+T(420,442,'筏式基礎','class="rm" text-anchor="middle"')+T(270,496,'基樁','class="rm" text-anchor="middle"')+T(752,450,'柱基腳','class="rm" text-anchor="middle"')+T(690,343,'地（繫）梁','class="rm" text-anchor="middle"')+T(162,395,'連續壁','class="rm" text-anchor="middle" style="writing-mode:vertical-rl;letter-spacing:2px"');
+ s+=T(415,60,'水箱','class="rm" text-anchor="middle"')+T(305,100,'屋頂','class="rm" text-anchor="middle"')+T(275,172,'陽台','class="rm" text-anchor="middle"')+T(395,168,'室內','class="rm" text-anchor="middle"')+T(545,308,'室內','class="rm" text-anchor="middle"')+T(607,200,'露台','class="rm" text-anchor="middle"')+T(765,232,'雨遮','class="rm" text-anchor="middle"')+T(210,250,'室外','class="rm" text-anchor="middle"')+T(265,395,'地下室內','class="rm" text-anchor="middle"')+T(420,442,'筏式基礎','class="rm" text-anchor="middle"')+T(270,496,'基樁','class="rm" text-anchor="middle"')+T(752,450,'柱基腳','class="rm" text-anchor="middle"')+T(690,320,'地（繫）梁','class="rm" text-anchor="middle"')+T(162,395,'連續壁','class="rm" text-anchor="middle" style="writing-mode:vertical-rl;letter-spacing:2px"');
  s+=M(415,35,'b*','d')+M(465,75,'b','l')+M(445,105,'b','d')+M(375,92,'b','l');
  s+=M(265,115,'b','d')+M(245,108,'b','r')+M(345,115,'b*','d')+M(505,155,'b','l');
  s+=M(305,175,'a','l')+M(295,145,'b','r')+M(470,125,'a','u');
  s+=M(235,207,'b','r')+M(270,225,'b','u');
  s+=M(445,215,'a','d')+M(572,215,'b*','d')+M(400,225,'a','u')+M(520,225,'a','u');
- s+=M(645,295,'b','l')+M(635,265,'a','r')+M(715,235,'b*','d')+M(715,245,'b','u');
+ s+=M(645,268,'b','l')+M(635,265,'a','r')+M(715,235,'b*','d')+M(715,245,'b','u');
  s+=M(200,325,'b*','d')+M(295,290,'b','r')+M(585,325,'a','d')+M(440,335,'a','u');
  s+=M(180,375,'c','l')+M(395,385,'a','r')+M(145,390,'c','r')+M(630,375,'a','r')+M(645,410,'c','l');
  s+=M(520,415,'a','d')+M(236,436,'b','l')+M(400,452,'c','u')+M(225,480,'c','r');
