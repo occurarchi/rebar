@@ -306,6 +306,7 @@ footer .warn{margin:0;font-size:14px;color:var(--mute);line-height:1.7;border-bo
 footer .warn b{color:var(--rose)}
 footer .co b{display:block;font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.12em;color:var(--ci);font-size:15px}
 footer .co small{color:var(--mute);font-size:13px}
+footer .co .ver{display:block;margin-top:6px;font-size:12px;letter-spacing:.02em}
 #mbar{display:flex;position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:22px;padding:8px 8px 8px 18px;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px #0000001f}
 #mbar b{font-size:15px;font-weight:600}
 #mbar span{font-size:13px;color:var(--mute)}
@@ -313,7 +314,7 @@ footer .co small{color:var(--mute);font-size:13px}
 </style>
 <footer class="wrap">
  <p class="warn">本表依規範標準情況計算，供工地快速核對。<b>結構圖或標準圖另有註明時，以圖說為準</b>；有疑問請洽設計單位。</p>
- <div class="co"><b>逕生聯合建築師事務所</b><small>Occur Architecture and Associates</small></div>
+ <div class="co"><b>逕生聯合建築師事務所</b><small>Occur Architecture and Associates</small><small class="ver">版次 v1.0・改版日期 2026-12-14</small></div>
 </footer>
 <div id="mbar"><div><b id="mbT"></b><br><span id="mbS"></span></div><button type="button" id="mbBtn">改條件</button></div>
 
@@ -382,6 +383,8 @@ svg.cv .pit{fill:var(--bg);stroke:light-dark(#9aa697,#5c6a5e);stroke-width:2}
 table.cvt{font-size:14px}
 table.cvt td,table.cvt th{padding:8px 6px}
 table.cvt td.lt{text-align:left}
+table.cvt .ls{display:none}
+@media(max-width:600px){table.cvt .lf{display:none}table.cvt .ls{display:inline}table.cvt th,table.cvt td{padding:7px 3px;font-size:12.5px}table.cvt thead th{line-height:1.3;white-space:nowrap}table.cvt td.lt{font-size:12.5px;min-width:5.5em}table.cvt td.lt small{display:block}table.cvt td.lt small{font-size:12px}}
 table.cvt td.lt small{display:block;color:var(--ci);font-weight:600}
 table.cvt tr.dimr{opacity:.35}
 </style>
@@ -717,10 +720,10 @@ function drawStdHook(b,h){
  el.innerHTML=s;
 }
 const COVT=[
- {k:'a',t:'不受風雨侵襲且不接觸土壤者',r:[['≦ D16',[2.0,4.0,2.0,4.0,1.5,null]],['D19～D36',[2.0,4.0,4.0,4.0,2.0,null]]]},
- {k:'b',t:'受風雨侵襲或與土壤接觸者',r:[['≦ D16',[4.0,null,4.0,4.0,4.0,null]],['D19～D36',[5.0,null,5.0,5.0,5.0,null]]]},
- {k:'c',t:'直接澆置於土壤或岩石或經常與水及土壤接觸者',r:[['',[7.5,null,null,7.5,null,7.5]]]},
- {k:'d',t:'土壤接觸者與海水或腐蝕性環境接觸',r:[['',[10.0,null,null,10.0,null,null]]]}];
+ {k:'a',s:'不受風雨、不接觸土壤',t:'不受風雨侵襲且不接觸土壤者',r:[['≦ D16',[2.0,4.0,2.0,4.0,1.5,null]],['D19～D36',[2.0,4.0,4.0,4.0,2.0,null]]]},
+ {k:'b',s:'受風雨或接觸土壤',t:'受風雨侵襲或與土壤接觸者',r:[['≦ D16',[4.0,null,4.0,4.0,4.0,null]],['D19～D36',[5.0,null,5.0,5.0,5.0,null]]]},
+ {k:'c',s:'直接澆置於土壤',t:'直接澆置於土壤或岩石或經常與水及土壤接觸者',r:[['',[7.5,null,null,7.5,null,7.5]]]},
+ {k:'d',s:'海水或腐蝕環境',t:'土壤接觸者與海水或腐蝕性環境接觸',r:[['',[10.0,null,null,10.0,null,null]]]}];
 function drawCov(b){
  const big=BARS.indexOf(b)>2,f=LG.cov,el=$('lgCov');
  const M=(x,y,k,dir)=>{const [dx,dy]={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[dir];const cx=x-dx*34,cy=y-dy*34;
@@ -743,9 +746,9 @@ function drawCov(b){
  s+=M(712,355,'c','u')+M(712,424,'c','u')+M(735,380,'c','l');
  s+='</g>';
  el.innerHTML=s;
- const cols=['版、牆、格柵及擋版','無梁版','剪力牆','梁、柱及基腳（含基礎版）','薄殼及摺版','基樁及連續壁'];
- $('covTb').innerHTML=`<thead><tr><th colspan="2">狀況</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+
-  COVT.map(g=>g.r.map((row,j)=>{const cur=(g.r.length===1)||(big?j===1:j===0);return `<tr class="${cur?'cur':''}${f&&f!==g.k?' dimr':''}">${j?'':`<th rowspan="${g.r.length}" class="k-${g.k}">${g.k}</th>`}<td class="lt">${j?'':g.t}${row[0]?`<small>${row[0]}</small>`:''}</td>${row[1].map(v=>`<td>${v==null?'—':v.toFixed(1)}</td>`).join('')}</tr>`}).join('')).join('')+'</tbody>';
+ const cols=[['版、牆、格柵及擋版','版<br>牆'],['無梁版','無梁<br>版'],['剪力牆','剪力<br>牆'],['梁、柱及基腳（含基礎版）','梁柱<br>基腳'],['薄殼及摺版','薄殼<br>摺版'],['基樁及連續壁','基樁<br>連續壁']];
+ $('covTb').innerHTML=`<thead><tr><th colspan="2">狀況</th>${cols.map(c=>`<th><span class="lf">${c[0]}</span><span class="ls">${c[1]}</span></th>`).join('')}</tr></thead><tbody>`+
+  COVT.map(g=>g.r.map((row,j)=>{const cur=(g.r.length===1)||(big?j===1:j===0);return `<tr class="${cur?'cur':''}${f&&f!==g.k?' dimr':''}">${j?'':`<th rowspan="${g.r.length}" class="k-${g.k}">${g.k}</th>`}<td class="lt">${j?'':`<span class="lf">${g.t}</span><span class="ls">${g.s}</span>`}${row[0]?`<small>${row[0]}</small>`:''}</td>${row[1].map(v=>`<td>${v==null?'—':v.toFixed(1)}</td>`).join('')}</tr>`}).join('')).join('')+'</tbody>';
  document.querySelectorAll('[data-cov]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cov===f));
 }
 function drawLegends(b,r,h){
