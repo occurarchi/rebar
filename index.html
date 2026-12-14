@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鋼筋速查表</title>
+<meta name="claude:search" content="逕生建築的鋼筋查驗工具：選鋼筋號數、混凝土強度 fc' 與鋼筋強度 fy，立即顯示受拉伸展長度、搭接長度、受壓長度、彎鉤錨定長度與保護層。附全部號數對照表、結構標準圖原表與計算過程，依建築物混凝土結構設計規範第 20.5、25.4、25.5 節。淺灰底白色圓角卡片、置中大數字的產品頁風格，莫蘭迪綠點綴，電腦與手機各自排版。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="鋼筋速查表">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eef2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#101211);--card:light-dark(#fff,#1b1e1c);--ink:light-dark(#1d1f1d,#f2f4f1);--mute:light-dark(#6b7069,#a5aca2);--ci:light-dark(#3e5e42,#a7c4a2);--acc:light-dark(#5f7f62,#8fb08b);--sage:light-dark(#8fa38c,#7f957c);--tint:light-dark(#eef2ec,#232a24);--line:light-dark(#e1e4de,#2e332f);--bd:light-dark(#cfd4cc,#3d443e);--rose:light-dark(#a06e64,#dba396);--olive:light-dark(#7c7646,#cbc48f);--glass:light-dark(rgba(255,255,255,.82),rgba(27,30,28,.82))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.scroll{overflow-x:auto}
+.wrap{max-width:1120px;margin:auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:light-dark(#e6ebe4,#1a1f1b)}
+.hero .wrap{padding-top:clamp(40px,7vw,80px);padding-bottom:clamp(34px,5vw,60px);text-align:center}
+.hero p.k{margin:0 0 6px;color:var(--acc);font-size:15px;font-weight:500}
+.hero h1{margin:0;font-size:clamp(34px,5.4vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.hero .sel{margin:12px 0 0;font-size:clamp(17px,2.1vw,21px);color:var(--mute)}
+.hero .sel b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,46px)}
+.stats div{padding:4px 10px}
+.stats div+div{border-left:1px solid light-dark(#cdd5c9,#343b35)}
+.stats small{display:block;font-size:13px;color:var(--mute)}
+.stats strong{display:block;font-size:clamp(38px,5.4vw,60px);font-weight:700;line-height:1.12;color:var(--ci);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stats strong u{text-decoration:none;font-size:.4em;font-weight:600;margin-left:3px;letter-spacing:0}
+.stats em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.stats div:nth-child(3){border-left:0}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+ <p class="k">逕生聯合建築師事務所</p>
+ <h1>鋼筋速查表</h1>
+ <div hidden><p id="chip"></p><b id="hs1"></b><i id="hs1d"></i><b id="hs2"></b><i id="hs2d"></i><b id="hs3"></b><i id="hs3d"></i><b id="hs4"></b></div>
+</div></header>
+
+<style>
+main.wrap{padding-top:28px;padding-bottom:20px;display:grid;gap:20px}
+.card{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,36px)}
+#ctl{scroll-margin-top:12px}
+#ctl>h2{margin:0 0 22px;font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:700}
+#ctl>h2 span{color:var(--mute)}
+.cg{display:grid;gap:24px 32px}
+@media(min-width:960px){.cg{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.85fr)}}
+.cg h3{font-size:16px;margin:0 0 10px;font-weight:700}
+.cg h3 small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.seg{display:grid;gap:8px}
+#bars{grid-template-columns:repeat(5,minmax(0,1fr))}
+#fcs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#fys{grid-template-columns:1fr}
+@media(max-width:959px) and (min-width:520px){#fys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{border:1px solid var(--bd);background:var(--card);border-radius:12px;min-height:50px;padding:5px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-weight:600;font-size:16px}
+.opt small{font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true]{border:2px solid var(--acc);color:var(--ci);background:var(--tint)}
+#fys .opt{flex-direction:row;justify-content:space-between;padding:8px 14px;min-height:48px}
+#fys .opt small{font-size:13px;margin:0}
+.other{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}
+.other input{width:130px;font-size:16px;padding:10px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--card)}
+.spw{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
+details.sp{flex:1 1 100%}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--tint);border-radius:999px;padding:10px 18px 10px 12px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;list-style:none}
+.pill::-webkit-details-marker{display:none}
+.pill::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-weight:400;font-size:17px;line-height:1}
+details[open]>.pill::before{content:"−"}
+.spg{display:grid;gap:4px 28px;padding:14px 4px 0}
+@media(min-width:900px){.spg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.chk small{display:block;color:var(--mute);font-size:13px}
+select{width:100%;font-size:16px;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);min-height:48px}
+label.lb{display:block;font-size:15px;font-weight:600;margin:8px 0 6px}
+.applied{display:none;background:color-mix(in srgb,var(--rose) 12%,transparent);color:var(--rose);border-radius:999px;padding:8px 16px;font-size:14px}
+.applied.on{display:block}
+.reset{border:0;background:none;color:var(--acc);cursor:pointer;padding:10px 0;font-size:15px}
+.reset::after{content:" ›"}
+</style>
+<main class="wrap">
+<section id="ctl" class="card" aria-label="查詢條件">
+ <h2>選擇條件</h2>
+ <div class="cg">
+  <div><h3>鋼筋號數</h3><div id="bars" class="seg"></div></div>
+  <div><h3>混凝土強度 fc'<small>kgf/cm²，看結構圖一般說明</small></h3><div id="fcs" class="seg"></div>
+   <div class="other"><label for="fcIn">其他</label><input id="fcIn" type="number" inputmode="numeric" min="140" max="700" step="5" placeholder="例 315"><span id="fcMsg"></span></div></div>
+  <div><h3>鋼筋強度 fy<small>D10 自動選 SD280，其他選 SD420W</small></h3><div id="fys" class="seg"></div></div>
+ </div>
+ <div class="spw">
+  <details class="sp" id="spD"><summary class="pill">特殊條件（一般不用改）</summary>
+   <div class="spg">
+    <div>
+     <label class="chk"><input type="checkbox" id="oTight"><span><b>鋼筋太密或保護層太薄</b>（長度約 ×1.5）<small>鋼筋淨間距小於 db、或保護層小於 db、或沒有箍筋且淨間距小於 2db</small></span></label>
+     <label class="chk"><input type="checkbox" id="oLight"><span><b>輕質混凝土</b>（長度 ÷0.75）</span></label>
+    </div>
+    <div>
+     <label class="lb" for="oEpoxy">環氧樹脂塗布鋼筋（綠色、藍色塗層筋）</label>
+     <select id="oEpoxy">
+      <option value="1">沒有（一般鋼筋、鍍鋅鋼筋）</option>
+      <option value="1.5">有，且保護層 &lt; 3db 或淨間距 &lt; 6db（×1.5，頂層筋 ×1.31）</option>
+      <option value="1.2">有，其他情況（×1.2）</option>
+     </select>
+     <label class="lb" for="oBundle">成束鋼筋</label>
+     <select id="oBundle">
+      <option value="1">單根（不成束）</option>
+      <option value="1.2">三根成束（伸展長度 +20%）</option>
+      <option value="1.33">四根成束（伸展長度 +33%）</option>
+     </select>
+    </div>
+   </div>
+  </details>
+  <div class="applied" id="applied"></div>
+  <button type="button" class="reset" id="reset" hidden>回復預設 D13・280・SD420W</button>
+ </div>
+</section>
+
+<style>
+#res{display:grid;gap:20px}
+@media(min-width:900px){#res{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}#res>.full{grid-column:1/-1}}
+.lab{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.lab::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--dot,var(--sage))}
+.card h2.t{margin:6px 0 0 21px;font-size:15px;line-height:1.5;font-weight:400;color:var(--mute)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px;text-align:center}
+.pair>div+div{border-left:1px solid var(--line)}
+.st small{display:block;font-size:13px;color:var(--mute)}
+.st small.hot{color:var(--olive)}
+.st small.sei{color:var(--rose)}
+.num{font-size:clamp(44px,5.4vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.num u{text-decoration:none;font-size:.36em;font-weight:600;margin-left:3px;letter-spacing:0}
+.st .d{font-size:13px;color:var(--mute)}
+.note{font-size:14.5px;color:var(--mute);margin:22px 0 0;line-height:1.7}
+.note b{color:var(--ink)}
+.hk{margin-top:22px;background:var(--tint);border-radius:18px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px}
+.hk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.hk small{display:block;color:var(--mute);font-size:13px}
+.hgrid{display:grid;gap:26px;margin-top:4px}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rows div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.rows b{font-size:15px;font-weight:600}
+.rows b small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.rows span{font-size:15px;color:var(--mute)}
+.rows span strong{font-size:19px;font-weight:700;color:var(--ink)}
+.rows span small{display:block;font-size:13px}
+.cov{margin-top:16px}
+.cov div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;align-items:center;border-top:1px solid var(--line)}
+.cov b{display:block;font-size:15.5px;font-weight:600}
+.cov small{color:var(--mute);font-size:13px}
+.cov .v{text-align:right;white-space:nowrap}
+.cov .v strong{font-size:28px;font-weight:700;color:var(--ci)}
+.cov .v small{display:block}
+svg.hd{display:block;width:100%;min-width:480px;height:auto;background:var(--tint);border-radius:18px;margin-top:20px}
+svg.hd text{font:14px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;fill:var(--mute)}
+svg.hd .bar{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+svg.hd .dim{stroke:var(--mute);stroke-width:1;fill:none}
+.tip{margin:0;padding:0 8px;font-size:14.5px;color:var(--mute);text-align:center}
+@media(max-width:520px){.card{border-radius:22px;padding:22px 18px}.rows div{grid-template-columns:1fr}.pair{margin-top:20px}}
+</style>
+<section id="res" aria-live="polite">
+ <div class="card" id="s-ld" style="--dot:#7d917b">
+  <p class="lab">受拉伸展長度 ℓd</p><h2 class="t">ℓd（development length）：錨定進柱、梁、牆的直線長度。</h2>
+  <div class="pair"><div class="st"><small>一般</small><div class="num" id="ldG"></div><div class="d" id="ldGd"></div></div>
+  <div class="st"><small class="hot">頂層筋 ×1.3</small><div class="num" id="ldT"></div><div class="d" id="ldTd"></div></div></div>
+  <p class="note">「頂層筋」＝鋼筋下方一次澆置的混凝土超過 30 cm 的水平筋，例如梁的上層筋、厚版（&gt;30 cm）的上層筋，長度 ×1.3。</p>
+ </div>
+ <div class="card" style="--dot:#8aa39a">
+  <p class="lab">受拉搭接長度 ℓst（乙級）</p><h2 class="t">ℓst（tension splice）：兩根鋼筋重疊的長度；圖說沒特別註明，就用乙級。</h2>
+  <div class="pair"><div class="st"><small>一般</small><div class="num" id="lpG"></div><div class="d" id="lpGd"></div></div>
+  <div class="st"><small class="hot">頂層筋 ×1.3</small><div class="num" id="lpT"></div><div class="d" id="lpTd"></div></div></div>
+  <p class="note" id="lpA"></p>
+  <details class="lg"><summary class="pill">搭接圖例：相鄰鋼筋錯開搭接</summary>
+   <div class="lgb"><div class="sw"><button type="button" data-lap="g">一般</button><button type="button" data-lap="t">頂層筋</button></div>
+   <div class="scroll"><svg class="lgs" id="lgLap" viewBox="0 0 660 275" role="img" aria-label="相鄰鋼筋錯開搭接示意圖"></svg></div></div>
+  </details>
+ </div>
+ <div class="card full" style="--dot:#a3a68c">
+  <p class="lab">受壓搭接 ℓsc・受壓伸展 ℓdc</p><h2 class="t">ℓsc 受壓搭接、ℓdc 受壓伸展：柱主筋只受壓力時才適用，柱筋一般仍用受拉乙級搭接。</h2>
+  <div class="pair"><div class="st"><small>受壓搭接 ℓsc</small><div class="num" id="lsc"></div><div class="d" id="lscd"></div></div>
+  <div class="st"><small>受壓伸展 ℓdc</small><div class="num" id="ldc"></div><div class="d" id="ldcd"></div></div></div>
+  <p class="note" id="colNote"></p>
+ </div>
+ <div class="card full" id="s-hook" style="--dot:#6f8f80">
+  <p class="lab">彎鉤錨定長度 ℓdh・擴頭 ℓdt</p><h2 class="t">ℓdh：從柱面（臨界斷面）量到彎鉤外緣；ℓdt：擴頭鋼筋伸展長度（不含擴頭厚度）；Aℓ：90° 彎鉤彎起總高。</h2>
+  <div class="hgrid">
+   <div>
+    <div class="pair trio"><div class="st"><small>ℓdh 一般（非耐震接頭）</small><div class="num" id="hG"></div><div class="d" id="hGd"></div></div>
+    <div class="st"><small class="sei">ℓdh 耐震接頭</small><div class="num" id="hS"></div><div class="d" id="hSd"></div></div><div class="st"><small>ℓdt 擴頭鋼筋</small><div class="num" id="hT"></div><div class="d" id="hTd"></div></div></div>
+    <label class="hk"><input type="checkbox" id="oCover" checked><span><b>彎鉤在柱內，側面保護層 ≥ 6.5 cm、90° 彎鉤延伸段保護層 ≥ 5 cm</b><small>沒做到時取消勾選：一般值會 ÷0.7（約加長 43%）</small></span></label>
+    <p class="note" id="hNote"></p>
+   </div>
+   <div>
+    <div class="scroll" hidden><svg class="hd" id="hSvg" viewBox="0 0 660 250" role="img" aria-label="標準彎鉤示意圖"></svg></div>
+    <div class="rows" id="hRows"></div>
+   </div>
+  </div>
+  <div class="lgw">
+  <details class="lg"><summary class="pill">彎鉤錨定圖例：梁筋錨入柱內</summary>
+   <div class="lgb"><div class="sw"><button type="button" data-hk="g">非耐震接頭</button><button type="button" data-hk="s">耐震接頭</button><button type="button" data-hk="h">擴頭鋼筋 ℓdt</button></div>
+   <div class="scroll"><svg class="lgs" id="lgHook" viewBox="0 0 660 305" role="img" aria-label="梁鋼筋彎鉤錨定示意圖"></svg></div>
+   <ul class="cap2"><li>使用本表時，彎鉤鋼筋側面保護層須大於 6.5 cm；90° 彎鉤直線延長段應置於柱或邊構材圍束區內，且保護層大於 5 cm。</li><li>梁在不連續支承上，應以標準彎鉤錨定；梁縱向鋼筋終止於柱內時，應延伸至柱圍束核心區之另一面。</li><li>梁之縱向鋼筋終止於柱內時，第二層鋼筋送審核可後得以 T 頭（擴頭）錨定取代彎鉤，錨定深度依設計規範辦理。</li><li>附圖標準圖列「不符合基本條件 ×1.3、輕質混凝土 ×1.3、環氧樹脂 ×1.2」；本工具依 S0-4 以 ÷0.7 計算，以各案圖說為準。</li></ul></div>
+  </details>
+  <details class="lg"><summary class="pill">標準彎鉤圖例：主筋與箍筋</summary>
+   <div class="lgb"><div class="scroll"><svg class="lgs" id="lgStd" viewBox="0 0 660 362" role="img" aria-label="標準彎鉤示意圖"></svg></div>
+   <p class="cap2">主筋彎曲內徑 D：D10～D25 為 6db、D29～D36 為 8db、D39 以上 10db。箍筋或肋筋：D10～D16 為 4db、D19～D25 為 6db。</p></div>
+  </details>
+  </div>
+ </div>
+ <div class="card full" id="s-cov" style="--dot:#9fb3b0">
+  <p class="lab" id="covH">保護層厚度</p><h2 class="t">量到最外側鋼筋表面；有箍筋的梁柱量到箍筋表面。</h2>
+  <div class="cov" id="cov"></div>
+  <p class="note" style="margin-top:12px">「格柵小梁」是間距很密、像肋條的小梁；一般樓層的小梁屬於梁，保護層 4 cm。墊塊高度要依此準備。本表適用場鑄無預力混凝土。</p>
+  <details class="lg"><summary class="pill">保護層位置圖例（a・b・c・d）</summary>
+   <div class="lgb"><div class="sw"><button type="button" data-cov="a">a 不受風雨、不接觸土壤</button><button type="button" data-cov="b">b 受風雨或接觸土壤</button><button type="button" data-cov="c">c 直接澆置於土壤</button><button type="button" data-cov="d">d 海水、腐蝕環境</button></div>
+   <p class="cap2" style="margin:0 0 10px">點上方按鈕可只看某一類位置。</p>
+   <div class="scroll"><svg class="lgs cv" id="lgCov" viewBox="0 0 780 540" role="img" aria-label="鋼筋最小保護層位置圖"></svg></div>
+   <p class="cap2 bs">b*：樓版頂面施作防水處理及保護 PC 時可改採 a 之保護層，否則用 b；RC 牆表面有貼磚或粉刷層保護時，b 可改採 a 施作。</p>
+   <h4 class="lgh">鋼筋最小保護層厚（單位 cm，目前號數已標示）</h4>
+   <div class="scroll"><table id="covTb" class="cvt"></table></div>
+   <ul class="cap2"><li>鋼筋保護層為自鋼筋外面至混凝土表面之厚度，除另有規定外悉依本表規定。</li><li>保護層之量測：有橫向鋼筋者量至箍筋表面，無橫向鋼筋者量至外層主鋼筋之表面。</li><li>受風雨侵襲情況係指直接暴露於溫濕度變化，但梁、柱、薄殼底面並不認為直接暴露，除非承受乾濕度交替變化作用者。</li><li>本表適用於現場澆置之非預力混凝土。此表依附圖之標準圖，與上方保護層卡片的規範值略有不同處（如無梁版、剪力牆），以各案圖說為準。</li></ul>
+
+   </div>
+  </details>
+ </div>
+</section>
+</main>
+
+<style>
+.wide{display:grid;gap:14px;padding-bottom:8px}
+details.blk{background:var(--card);border-radius:28px;padding:10px clamp(18px,3vw,32px)}
+details.blk>summary{cursor:pointer;font-weight:600;font-size:17px;padding:10px 0;min-height:56px;list-style:none;display:flex;align-items:center;gap:12px}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary::before{content:"+";display:grid;place-items:center;flex:none;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:19px;line-height:1}
+details.blk[open]>summary::before{content:"−"}
+details.blk>div,details.blk>ul{padding-bottom:22px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:11px 6px;text-align:center}
+thead th{font-size:13px;color:var(--mute);font-weight:500;background:var(--card)}
+thead tr:first-child th{color:var(--ink);font-weight:600;font-size:14px}
+tbody th{font-weight:600;background:var(--card)}
+tbody th small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+#all tbody tr{cursor:pointer}
+#all tbody tr:hover td{background:var(--tint)}
+tr.cur td,tr.cur th{background:var(--tint)!important;color:var(--ci);font-weight:700}
+td.cur{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ci)!important;font-weight:700;border-radius:8px}
+td.ov{color:var(--rose);font-weight:700}
+.foot{font-size:13px;color:var(--mute);margin:10px 0 0}
+.stick th:first-child,.stick td:first-child{position:sticky;left:0;z-index:1}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;font-size:14px}
+.tabs button[aria-pressed=true]{border:2px solid var(--acc);color:var(--ci);background:var(--tint);font-weight:600}
+#stdT{font-weight:600;margin:4px 0 8px}
+#stdN{font-size:14px;color:var(--mute);margin:14px 0 0;padding-left:20px}
+#stdN li{margin:4px 0}
+.calc h4{margin:18px 0 6px;font-size:15px;font-weight:600}
+.calc h4 small{font-weight:400;color:var(--mute)}
+.calc code{display:block;background:var(--tint);border-radius:12px;padding:9px 12px;margin:5px 0;font:14px/1.55 ui-monospace,Menlo,"Noto Sans TC",monospace;overflow-wrap:anywhere}
+.calc h5{color:var(--ci);font-size:16px;margin:24px 0 6px}
+.calc ul{padding-left:20px;margin:4px 0 12px;font-size:14px;color:var(--mute)}
+ul.plain{padding-left:20px;font-size:15px;color:var(--mute);margin:0}
+ul.plain li{margin:6px 0}
+</style>
+<div class="wrap wide">
+ <details class="blk" open id="allD"><summary>全部號數對照表（<span id="allT"></span>）</summary>
+  <div><div class="scroll"><table id="all" class="stick"></table></div>
+  <p class="foot">單位 cm，已無條件進位、已套用特殊條件。點一列可切換號數。D39 依標準圖不可搭接。</p></div>
+ </details>
+ <details class="blk" id="stdD"><summary>結構標準圖原表（S0-3、S0-4 鋼筋伸展與搭接）</summary>
+  <div><div class="tabs" id="tabs" role="toolbar" aria-label="選擇表格"></div>
+  <div id="stdT"></div>
+  <div class="scroll"><table id="std" class="stick"></table></div>
+  <ul id="stdN"></ul></div>
+ </details>
+ <details class="blk"><summary>鋼筋淨距、成束筋與搭接位置</summary>
+  <ul class="plain">
+   <li>撓曲構材（梁、版）鋼筋間最小淨距：不得小於 2.5 cm、1.0 db、1.0 D' 或粗粒料徑的 1.33 倍。</li>
+   <li>受壓構材（柱、牆）鋼筋間最小淨距：不得小於 4.0 cm、1.5 db、1.5 D' 或粗粒料徑的 1.33 倍。</li>
+   <li>梁第二層鋼筋須與第一層上下對齊、不得錯開，層間淨距 ≥ 2.5 cm 且不得大於設計值；柱第二層鋼筋須與第一層內外對齊。</li>
+   <li>成束筋相當直徑 D'：二根一束 1.4 db、三根一束 1.7 db、四根一束 2.0 db。成束鋼筋伸展長度：三根 +20%、四根 +33%。</li>
+   <li>相鄰鋼筋搭接以錯開為原則，錯開距離 ≥ 0.5 ℓst。不同直徑受拉搭接：取大號鋼筋 ℓd 與小號鋼筋 ℓst 的較大值；不同直徑受壓搭接：取大號 ℓdc 與小號 ℓsc 的較大值。</li>
+   <li>搭接施工性不佳時，應改用續接器或銲接等其它錨定、續接方式。D39（#12）不可搭接。</li>
+  </ul>
+ </details>
+ <details class="blk" id="calcD"><summary>計算過程與規範依據</summary>
+  <div id="calc"></div>
+ </details>
+</div>
+
+<style>
+footer{padding-top:20px;padding-bottom:calc(110px + env(safe-area-inset-bottom));display:grid;gap:16px}
+footer .warn{margin:0;font-size:14px;color:var(--mute);line-height:1.7;border-bottom:1px solid var(--line);padding-bottom:16px}
+footer .warn b{color:var(--rose)}
+footer .co b{display:block;font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.12em;color:var(--ci);font-size:15px}
+footer .co small{color:var(--mute);font-size:13px}
+#mbar{display:flex;position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:22px;padding:8px 8px 8px 18px;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px #0000001f}
+#mbar b{font-size:15px;font-weight:600}
+#mbar span{font-size:13px;color:var(--mute)}
+#mbar button{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px;white-space:nowrap;font-size:15px;cursor:pointer}
+</style>
+<footer class="wrap">
+ <p class="warn">本表依規範標準情況計算，供工地快速核對。<b>結構圖或標準圖另有註明時，以圖說為準</b>；有疑問請洽設計單位。</p>
+ <div class="co"><b>逕生聯合建築師事務所</b><small>Occur Architecture and Associates</small></div>
+</footer>
+<div id="mbar"><div><b id="mbT"></b><br><span id="mbS"></span></div><button type="button" id="mbBtn">改條件</button></div>
+
+<style>
+:root{--g1:light-dark(rgba(255,255,255,.88),rgba(52,60,54,.72));--g2:light-dark(rgba(255,255,255,.58),rgba(36,42,38,.5));--ge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));--gh:light-dark(rgba(255,255,255,1),rgba(255,255,255,.16));--gs:light-dark(rgba(60,84,62,.10),rgba(0,0,0,.35));--s1:light-dark(rgba(226,236,221,.96),rgba(78,104,80,.7));--s2:light-dark(rgba(196,214,192,.78),rgba(58,80,60,.55))}
+body{background:radial-gradient(1100px 700px at 8% 0%,light-dark(#dbe6d6,#18211a),transparent 70%),radial-gradient(900px 700px at 100% 35%,light-dark(#e3ebe2,#152019),transparent 70%),radial-gradient(1000px 800px at 30% 100%,light-dark(#dfe8e4,#151c19),transparent 70%),var(--bg);background-attachment:fixed}
+.hero{background:transparent}
+.card,details.blk,.opt,.pill,select,.other input,.tabs button,.hk,#mbar,svg.hd{background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--ge);box-shadow:inset 0 1px 0 var(--gh),inset 0 -1px 0 rgba(0,0,0,.03),0 1px 2px rgba(0,0,0,.05),0 8px 24px var(--gs);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.opt,.tabs button,select,.other input{box-shadow:inset 0 1px 0 var(--gh),0 1px 2px rgba(0,0,0,.06),0 3px 10px var(--gs);-webkit-backdrop-filter:none;backdrop-filter:none}
+.opt:hover{border-color:light-dark(rgba(95,127,98,.4),rgba(160,200,150,.4))}
+.opt[aria-pressed=true],.tabs button[aria-pressed=true]{background:linear-gradient(180deg,var(--s1),var(--s2));border:1.5px solid light-dark(rgba(95,127,98,.55),rgba(160,200,150,.5));color:var(--ci);box-shadow:inset 0 1px 0 var(--gh),inset 0 -2px 6px light-dark(rgba(95,127,98,.12),rgba(0,0,0,.2)),0 2px 8px light-dark(rgba(95,127,98,.22),rgba(0,0,0,.4))}
+.hk,svg.hd{box-shadow:inset 0 1px 0 var(--gh),0 1px 2px rgba(0,0,0,.04);-webkit-backdrop-filter:none;backdrop-filter:none}
+#mbar button{background:linear-gradient(180deg,light-dark(#7a977c,#7fa07b),light-dark(#5a7a5d,#5d7f5a));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(60,90,62,.3)}
+</style>
+<style>
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.trio .num{font-size:clamp(34px,4vw,50px)}
+@media(max-width:520px){.trio .num{font-size:32px}.trio small{font-size:12px}}
+details.lg{margin-top:22px}
+details.lg>summary{font-size:14.5px}
+.lgb{padding-top:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sw button{border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;cursor:pointer;border:1px solid var(--ge);background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 var(--gh),0 2px 8px var(--gs)}
+.sw button[aria-pressed=true]{background:linear-gradient(180deg,var(--s1),var(--s2));border:1.5px solid light-dark(rgba(95,127,98,.55),rgba(160,200,150,.5));color:var(--ci);font-weight:600}
+svg.lgs{display:block;width:100%;min-width:0;max-width:780px;height:auto;border-radius:18px;background:light-dark(rgba(238,242,236,.7),rgba(35,42,36,.6))}
+svg.lgs text{font:16px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;fill:var(--mute)}
+svg.lgs .lv{fill:var(--ci);font-weight:700}
+svg.lgs .hdr{fill:var(--ink);font-weight:700;font-size:15px}
+svg.lgs .cap{font-size:14.5px}
+@media(max-width:600px){svg.lgs text{font-size:21px}svg.lgs .cap{font-size:18px}svg.lgs .cpl{display:none}svg.cv .rm{font-size:18px}svg.cv .mk text{font-size:14px}svg.cv .mk circle{r:13px}}
+.lgw{display:grid;gap:0 28px}@media(min-width:900px){.lgw{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+svg.lgs .rb{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+svg.lgs .rb2{stroke:light-dark(#9db59a,#6f8f6c)}
+svg.lgs .an{stroke-dasharray:1;animation:drw 1.1s ease-out both}
+@keyframes drw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+svg.lgs .lz{fill:light-dark(rgba(143,163,140,.22),rgba(143,163,140,.18));animation:fd .6s .9s both}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+svg.lgs .dm{stroke:var(--mute);stroke-width:1;fill:none}
+svg.lgs .ah{fill:var(--mute)}
+svg.lgs .col{fill:light-dark(#e3e8df,#2b332c);stroke:light-dark(#b9c2b5,#46514a)}
+svg.lgs .bm{stroke:light-dark(#b9c2b5,#46514a);stroke-width:1.5}
+svg.lgs .st{stroke:light-dark(#b9c2b5,#55615a);stroke-width:2}
+svg.lgs .st2{fill:none;stroke:light-dark(#a3b3a0,#5f7060);stroke-width:2}
+svg.lgs .dot{fill:var(--acc)}
+svg.lgs .hd2{fill:var(--ci)}
+svg.tb{margin-top:18px}svg.tb .cc{fill:light-dark(#e3e8df,#2b332c);stroke:light-dark(#b9c2b5,#46514a)}svg.tb .dt1{fill:var(--olive)}svg.tb .dt2{fill:var(--acc)}
+svg.cv .gd{stroke:var(--mute);stroke-width:1.5}
+svg.cv .ht{stroke:var(--mute);stroke-width:1}
+svg.cv .cn{stroke:light-dark(#9aa697,#5c6a5e);stroke-width:10;fill:none;stroke-linecap:square}
+svg.cv .cn2{fill:light-dark(#c9d1c5,#3a453c)}
+svg.cv .rm{fill:var(--ink);font-size:13px}
+svg.cv .mk path{stroke:var(--kc);stroke-width:1.6;fill:none}
+svg.cv .mk .ah2{fill:var(--kc);stroke:none}
+svg.cv .mk circle{fill:var(--kc)}
+svg.cv .mk text{fill:#fff;font-size:12px;font-weight:700}
+svg.cv .mk{transition:opacity .3s;animation:fd .5s both}
+svg.cv .mk.dim{opacity:.12}
+.k-s{--kc:#8a6f95}.k-a{--kc:#6f8f80}.k-b{--kc:#a08a5c}.k-c{--kc:#8a6f64}.k-d{--kc:#5e7090}
+th.k-a,th.k-b,th.k-c,th.k-d{color:var(--kc)}
+.sw [data-cov=a][aria-pressed=true]{color:#4f6f60}.sw [data-cov=b][aria-pressed=true]{color:#7d6a3e}
+.cap2{font-size:13.5px;color:var(--mute);margin:12px 0 0;padding-left:18px;line-height:1.65}
+p.cap2{padding-left:0}
+p.cap2.bs{color:#8a6f95;font-weight:500}
+svg.cv .pit{fill:var(--bg);stroke:light-dark(#9aa697,#5c6a5e);stroke-width:2}
+.lgh{font-size:15px;margin:20px 0 8px}
+table.cvt{font-size:14px}
+table.cvt td,table.cvt th{padding:8px 6px}
+table.cvt td.lt{text-align:left}
+table.cvt td.lt small{display:block;color:var(--ci);font-weight:600}
+table.cvt tr.dimr{opacity:.35}
+</style>
+<script>
+
+
+
+{
+const BARS=[{n:'D10',k:'#3',db:0.953},{n:'D13',k:'#4',db:1.27},{n:'D16',k:'#5',db:1.59},{n:'D19',k:'#6',db:1.91},{n:'D22',k:'#7',db:2.22},{n:'D25',k:'#8',db:2.54},{n:'D29',k:'#9',db:2.87},{n:'D32',k:'#10',db:3.22},{n:'D36',k:'#11',db:3.58},{n:'D39',k:'#12',db:3.94}];
+const FCS=[210,245,280,350,420,490,560];
+const STEELS=[{n:'SD280',fy:2800},{n:'SD420W',fy:4200},{n:'SD490W',fy:5000},{n:'SD550W',fy:5600}];
+const HOOKCAP={D29:490,D32:420,D36:350,D39:280};
+// 標準圖原表與公式不同的格子（以圖為準，主畫面取較保守值）
+const OVR={'ldhS|2800|350|D36':30,'ldhS|4200|280|D36':55,'ldt|4200|280|D36':55};
+const up=x=>Math.ceil(x-1e-6);
+const sq=fc=>Math.min(Math.sqrt(fc),26.5);
+const psiG=fy=>fy<=4200?1:fy<=5000?1.08:1.15;
+const B=n=>BARS.find(b=>b.n===n);
+
+function calc(b,fc,fy,o){
+ const db=b.db,lam=o.light?0.75:1,sf=sq(fc),ps=db<=1.91?6.6:5.3,e=o.epoxy,tight=o.tight?1.5:1,bun=o.bundle;
+ const pe=t=>Math.min((t?1.3:1)*e,1.7);
+ const raw={g:fy*pe(0)/(ps*lam*sf)*db*tight*bun,t:fy*pe(1)/(ps*lam*sf)*db*tight*bun};
+ const g=psiG(fy);
+ const r={db,ps,sf,lam,g,raw,pe:[pe(0),pe(1)]};
+ r.ld={g:up(Math.max(raw.g,30)),t:up(Math.max(raw.t,30))};
+ r.lapB={g:up(Math.max(1.3*g*raw.g,30)),t:up(Math.max(1.3*g*raw.t,30))};
+ r.lapA={g:up(Math.max(g*raw.g,30)),t:up(Math.max(g*raw.t,30))};
+ r.c1=0.075*fy*db/(lam*sf);r.c2=0.0044*fy*db;
+ r.ldc=up(Math.max(Math.max(r.c1,r.c2)*bun,20));
+ r.lscR=(fy<=4200?0.0073*fy*db:(0.013*fy-24)*db)*(fc<210?4/3:1);
+ r.lsc=up(Math.max(r.lscR*bun,30));
+ const eh=e>1?1.2:1;r.eh=eh;
+ r.capFc=Math.min(fc,HOOKCAP[b.n]||700);
+ r.hBase=0.075*eh*fy*db/(lam*sq(r.capFc));
+ r.hMin=Math.max(8*db,15);
+ r.ldhG=up(Math.max(r.hBase*(o.cover?0.7:1),r.hMin));
+ r.sR=0.06*fy*db/(lam*sf);
+ r.sMin=o.light?Math.max(10*db,19):r.hMin;
+ r.ldhS=Math.max(up(Math.max(r.sR,r.sMin)),r.ldhG);
+ r.ldt=up(Math.max(0.06*fy*db/(lam*sf),8*db,15));
+ const fyM=fy*0.0980665,fcM=Math.min(fc,700)*0.0980665;
+ r.psc=Math.min(fc/1054.6+0.6,1);
+ const m=k=>up(Math.max(fyM*eh*k*r.psc/(23*lam*Math.sqrt(fcM))*(db*10)**1.5/10,8*db,15));
+ r.main=[m(1),m(1.6)];
+ const plain=!o.light&&!o.tight&&e===1&&bun===1;
+ if(plain){for(const k of ['ldhS','ldt']){const v=OVR[k+'|'+fy+'|'+fc+'|'+b.n];if(v&&v>r[k]){r[k]=v;r.ovr=(r.ovr||[]).concat(k)}}}
+ return r;
+}
+function hook(b){
+ const db=b.db,i=BARS.indexOf(b),Dm=i<=5?6:i<=8?8:10;
+ return {Dm,Al:Math.round((12+Dm/2+1)*db),Ds:i<=2?4:6,stOK:i<=5,i};
+}
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const fU=x=>(Math.ceil(x*10-1e-6)/10).toFixed(1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DEF={bar:'D13',fc:280,fy:4200,tight:false,epoxy:1,bundle:1,light:false,cover:true,tab:'b'};
+let S=Object.assign({},DEF);
+try{const s=JSON.parse(localStorage.getItem('rebar-ld-v1')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('rebar-ld-v1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const opts=()=>({light:S.light,tight:S.tight,epoxy:+S.epoxy,bundle:+S.bundle,cover:S.cover});
+const steel=fy=>STEELS.find(s=>s.fy===fy);
+
+$('bars').innerHTML=BARS.map(b=>`<button type="button" class="opt" data-b="${b.n}" aria-pressed="false">${b.n}<small>${b.k}</small></button>`).join('');
+$('fcs').innerHTML=FCS.map(f=>`<button type="button" class="opt" data-f="${f}" aria-pressed="false">${f}</button>`).join('');
+$('fys').innerHTML=STEELS.map(s=>`<button type="button" class="opt" data-y="${s.fy}" aria-pressed="false">${s.n}<small>fy ${s.fy}</small></button>`).join('');
+
+const num=(v,u='cm')=>`${v}<u>${u}</u>`;
+const xdb=(v,db)=>`≈ ${Math.round(v/db)} db`;
+
+function render(){
+ const b=B(S.bar),fc=S.fc,fy=S.fy,o=opts(),r=calc(b,fc,fy,o),h=hook(b),db=b.db,st=steel(fy);
+ document.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===S.bar));
+ document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.f===fc));
+ document.querySelectorAll('[data-y]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.y===fy));
+ $('fcIn').value=FCS.includes(fc)?'':fc;
+ $('oTight').checked=S.tight;$('oEpoxy').value=String(S.epoxy);$('oBundle').value=String(S.bundle);$('oLight').checked=S.light;$('oCover').checked=S.cover;
+ const sp=[];if(S.tight)sp.push('鋼筋太密 ×1.5');if(+S.epoxy>1)sp.push('環氧樹脂 ×'+S.epoxy);if(+S.bundle>1)sp.push('成束 ×'+S.bundle);if(S.light)sp.push('輕質 ÷0.75');
+ $('applied').className='applied'+(sp.length?' on':'');$('applied').textContent='已套用特殊條件：'+sp.join('、');
+ if(sp.length)$('spD').open=true;
+ const warn=[];
+ if(fc<210)warn.push("fc' < 210，受壓搭接已 ×4/3；請確認圖說");
+ if(fy>=5000&&fc<280)warn.push("標準圖 SD490W、SD550W 只列 fc' ≥ 280");
+ if(fc>560)warn.push("超出標準圖範圍，√fc' 最多算到 26.5（fc' 700）");
+ $('fcMsg').textContent='';
+ $('chip').innerHTML=`<b>${b.n}（${b.k}）</b>・直徑 ${f1(db*10)} mm・fc' ${fc}・${st.n}（fy ${fy}）`+(warn.length?`<br><small style="font-size:14px;color:var(--rose)">${warn.map(esc).join('；')}</small>`:'');
+ const U=v=>`${v}<u>cm</u>`;
+ $('hs1').innerHTML=U(r.ld.g);$('hs1d').textContent=`頂層筋 ${r.ld.t} cm`;
+ $('hs2').innerHTML=b.n==='D39'?'—':U(r.lapB.g);$('hs2d').textContent=b.n==='D39'?'D39 不可搭接':`頂層筋 ${r.lapB.t} cm`;
+ $('hs3').innerHTML=U(r.ldhG);$('hs3d').textContent=`耐震接頭 ${r.ldhS} cm`;
+ $('hs4').innerHTML=U(4);
+ $('mbT').textContent=`${b.n} • fc' ${fc} • ${st.n}`;
+ $('mbS').textContent=b.n==='D39'?`ℓd ${r.ld.g}・不可搭接・彎鉤 ${r.ldhG}`:`ℓd ${r.ld.g}・搭接 ${r.lapB.g}・彎鉤 ${r.ldhG} cm`;
+ $('ldG').innerHTML=num(r.ld.g);$('ldGd').textContent=xdb(r.ld.g,db);
+ $('ldT').innerHTML=num(r.ld.t);$('ldTd').textContent=xdb(r.ld.t,db);
+ if(b.n==='D39'){
+  $('lpG').innerHTML='—';$('lpT').innerHTML='—';$('lpGd').textContent='D39 不可搭接';$('lpTd').textContent='改用續接器';
+  $('lpA').textContent='標準圖附註：D39（#12）不可搭接，請用續接器或銲接。';
+ }else{
+  $('lpG').innerHTML=num(r.lapB.g);$('lpGd').textContent=xdb(r.lapB.g,db);
+  $('lpT').innerHTML=num(r.lapB.t);$('lpTd').textContent=xdb(r.lapB.t,db);
+  $('lpA').textContent=`甲級搭接：一般 ${r.lapA.g} cm・頂層 ${r.lapA.t} cm（需設計確認：配筋量 ≥ 需要量 2 倍，且同一處搭接 ≤ 50%）`+(r.g>1?`。${st.n} 搭接已乘鋼筋等級修正 ψg ${r.g}`:'');
+ }
+ $('lsc').innerHTML=num(r.lsc);$('lscd').textContent=xdb(r.lsc,db);
+ $('ldc').innerHTML=num(r.ldc);$('ldcd').textContent=xdb(r.ldc,db);
+ $('colNote').textContent=b.n==='D39'?'':`柱主筋一般搭接（標準圖「柱的竹節鋼筋搭接長度」，乙級）＝ ${r.lapB.g} cm；只有設計註明柱筋僅受壓時才可用受壓搭接 ${r.lsc} cm。`;
+ $('hG').innerHTML=num(r.ldhG);$('hGd').textContent=xdb(r.ldhG,db);
+ $('hS').innerHTML=num(r.ldhS);$('hSd').textContent=xdb(r.ldhS,db)+(r.ovr&&r.ovr.includes('ldhS')?'（依標準圖）':'');
+ const capTxt=r.capFc<fc?`；${b.n} 依標準圖 fc' 最多算到 ${r.capFc}`:'';
+ $('hNote').innerHTML=`「一般」依規範 25.4.3.5 簡便公式（結構標準圖 S0-4 也是這樣算${esc(capTxt)}）。若用規範主要公式 25.4.3.1 會是 <b>${r.main[0]}～${r.main[1]} cm</b>（彎鉤處有／沒有足夠箍筋圍束），兩種設計者可擇一，以圖說為準。<br>「耐震接頭」＝特殊抗彎矩構架的梁柱接頭（規範 18.5.5.1），彎鉤要彎進柱子圍束核心內並延伸到圍束核心遠端；取耐震公式與一般值的較大值。`+
+  (fy>=4200?`<br>擴頭鋼筋 ℓdt（耐震接頭區）依規範 25.4.4，不含擴頭厚度。`:'');
+ const st90=h.i<=2?`直線延伸 6db 且 ≥ 7.5 cm = <strong>${fU(Math.max(6*db,7.5))} cm</strong>`:`直線延伸 12db = <strong>${fU(12*db)} cm</strong>`;
+ $('hRows').innerHTML=[
+  ['主筋 90° 彎鉤','',`直線延伸 12db = <strong>${fU(12*db)} cm</strong><small>彎曲內徑 ${h.Dm}db = ${fU(h.Dm*db)} cm・彎起總高 Aℓ = ${h.Al} cm（標準圖）</small>`],
+  ['主筋 180° 彎鉤','',`直線延伸 4db 且 ≥ 6.5 cm = <strong>${fU(Math.max(4*db,6.5))} cm</strong><small>彎曲內徑 ${h.Dm}db = ${fU(h.Dm*db)} cm</small>`],
+  ...(h.stOK?[
+  ['箍筋 135° 彎鉤','耐震彎鉤',`直線延伸 6db 且 ≥ 7.5 cm = <strong>${fU(Math.max(6*db,7.5))} cm</strong><small>彎曲內徑 ${h.Ds}db = ${fU(h.Ds*db)} cm</small>`],
+  ['箍筋 90° 彎鉤','',`${st90}<small>耐震箍筋、繫筋一端可 90°，另一端要 135°</small>`],
+  ['箍筋 180° 彎鉤','',`直線延伸 4db 且 ≥ 6.5 cm = <strong>${fU(Math.max(4*db,6.5))} cm</strong><small>耐震彎鉤則為 6db 且 ≥ 7.5 cm = ${fU(Math.max(6*db,7.5))} cm</small>`]]
+  :[['箍筋、肋筋','','<small>標準圖箍筋彎鉤只列 D10～D25</small>']])
+ ].map(x=>`<div><b>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</b><span>${x[2]}</span></div>`).join('');
+ drawHook(b,h);
+ $('hT').innerHTML=fy>=4200?num(r.ldt):'—';$('hTd').textContent=fy>=4200?xdb(r.ldt,db):'標準圖只列 fy ≥ 4200';
+ const i=BARS.indexOf(b);
+ const cov=[
+  ['直接澆在土上、永久接觸土壤','基礎、筏基底面、基樁帽底',75],
+  ['外露於大氣或接觸土壤',i<=2?'外牆、地下室外牆外側、外露梁柱（D16 以下）':'外牆、地下室外牆外側、外露梁柱（D19～D57）',i<=2?40:50],
+  ['室內：樓板、牆、格柵小梁','不淋雨、不接觸土壤（D36 以下；D43～D57 為 4 cm）',20],
+  ['室內：梁、柱、柱墩','量到箍筋外側；一般小梁也算梁',40],
+  ['接觸海水或腐蝕性環境','所有構材、所有鋼筋',100]];
+ $('covH').textContent=`保護層厚度（${b.n}）`;
+ $('cov').innerHTML=cov.map(c=>`<div><span><b>${c[0]}</b><small>${c[1]}</small></span><span class="v"><strong>${c[2]/10}</strong> cm<small>${c[2]} mm</small></span></div>`).join('');
+ // 對照表
+ $('allT').textContent=`fc' ${fc}・${st.n}`;
+ $('all').innerHTML=`<thead><tr><th rowspan="2">號數</th><th colspan="2">伸展 ℓd</th><th colspan="2">搭接 ℓst（乙級）</th><th colspan="2">受壓</th><th colspan="2">彎鉤 ℓdh</th></tr><tr><th>一般</th><th>頂層</th><th>一般</th><th>頂層</th><th>ℓsc 搭接</th><th>ℓdc 伸展</th><th>一般</th><th>耐震</th></tr></thead><tbody>`+
+  BARS.map(bb=>{const q=calc(bb,fc,fy,o),no=bb.n==='D39';return `<tr data-row="${bb.n}" class="${bb.n===S.bar?'cur':''}" tabindex="0"><th>${bb.n}<small>${bb.k}</small></th><td>${q.ld.g}</td><td>${q.ld.t}</td><td>${no?'—':q.lapB.g}</td><td>${no?'—':q.lapB.t}</td><td>${q.lsc}</td><td>${q.ldc}</td><td>${q.ldhG}</td><td>${q.ldhS}</td></tr>`}).join('')+'</tbody>';
+ renderStd();
+ drawLegends(b,r,h);
+ renderCalc(b,fc,fy,r,st);
+ save();
+}
+
+function drawHook(b,h){
+ const db=b.db,s=10/Math.max(db,1.2);
+ const D=h.Dm*db,ext=12*db,R=D/2*s,th=Math.max(4,Math.min(9,db*3));
+ const x0=40,y0=58,L=150,x1=x0+L,eL=Math.min(ext*s,110);
+ const p1=`M${x0} ${y0} H${x1} A${R} ${R} 0 0 1 ${x1+R} ${y0+R} V${y0+R+eL}`;
+ const x2=330,L2=110,x3=x2+L2,R2=R,e2=Math.max(4*db,6.5)*s;
+ const p2=`M${x2} ${y0} H${x3} A${R2} ${R2} 0 0 1 ${x3} ${y0+2*R2} H${x3-Math.min(e2,90)}`;
+ const x4=520,L3=80,x5=x4+L3,R3=h.Ds*db/2*s,e3=Math.max(6*db,7.5)*s,c=Math.SQRT1_2;
+ const cx=x5,cy=y0+R3;
+ const ex=cx+R3*Math.cos(Math.PI/4),ey=cy+R3*Math.sin(Math.PI/4);
+ const p3=`M${x4} ${y0} H${x5} A${R3} ${R3} 0 1 1 ${cx-R3*c} ${cy+R3*c} L${cx-R3*c-Math.min(e3,90)*c} ${cy+R3*c+Math.min(e3,90)*c}`;
+ $('hSvg').innerHTML=`<path class="bar" d="${p1}"/><text x="${x0}" y="${y0-14}">主筋 90°</text>
+ <path class="dim" d="M${x1+R+22} ${y0+R} V${y0+R+eL}"/><text x="${x1+R+28}" y="${y0+R+eL/2+4}">12db=${fU(ext)}</text>
+ <text x="${x0}" y="240">內徑 ${h.Dm}db=${fU(D)} cm</text>
+ <path class="bar" d="${p2}"/><text x="${x2}" y="${y0-14}">主筋 180°</text><text x="${x2}" y="${y0+2*R2+30}">4db≥6.5 → ${fU(Math.max(4*db,6.5))} cm</text>
+ ${h.stOK?`<path class="bar" d="${p3}" /><text x="${x4}" y="${y0-14}">箍筋 135°（耐震）</text><text x="${x4-20}" y="240">6db≥7.5 → ${fU(Math.max(6*db,7.5))} cm</text>`:`<text x="${x4}" y="${y0+20}">箍筋彎鉤限 D25 以下</text>`}`;
+}
+
+// 標準圖原表
+const FY_ALL=[2800,4200,5000,5600];
+const fcList=(fy,min,max)=>FCS.filter(f=>f>=(fy>=5000?Math.max(min,280):min)&&f<=max);
+const WIRE=[6,7,8,9,10,11,12,13,14,15,16];
+const STD=[
+ {id:'a',l:'ⓐ 頂層 ℓd',t:'竹節鋼筋受拉伸展長度 ℓd — 頂層拉力鋼筋 ⓐ',bars:10,fy:FY_ALL,fc:fy=>fcList(fy,210,560),v:r=>r.ld.t,n:['頂層鋼筋：水平鋼筋下新拌混凝土澆置厚度大於 30 cm 者。','使用本表時，待伸展或搭接鋼筋淨間距不小於 db、淨保護層至少 db 且 ℓd 範圍內肋筋或箍筋不少於規範最小值；或淨間距至少 2db 且淨保護層至少 db。','不符合上述規定者 ×1.50；輕質混凝土 ×1.33；環氧樹脂（保護層 < 3db 或淨間距 < 6db）×1.50、頂層筋 ×1.31（=1.7/1.3）；其他環氧樹脂 ×1.20。','其他情況可依規範 25.4.2.4 詳細計算。']},
+ {id:'b',l:'ⓑ 一般 ℓd',t:'竹節鋼筋受拉伸展長度 ℓd — 一般拉力鋼筋 ⓑ',bars:10,fy:FY_ALL,fc:fy=>fcList(fy,210,560),v:r=>r.ld.g,n:['適用條件與修正係數同 ⓐ 表。','成束鋼筋伸展長度：三根成束 +20%、四根成束 +33%。']},
+ {id:'c',l:'ⓒ 頂層搭接',t:'竹節鋼筋受拉搭接長度 ℓst（乙級）— 頂層拉力鋼筋 ⓒ',bars:9,fy:FY_ALL,fc:fy=>fcList(fy,210,560),v:r=>r.lapB.t,n:['本表為乙級搭接；符合規範 25.5.2.1 甲級搭接時，表值可除以 1.3（即 1.0 ℓd），但不得小於 30 cm。','甲級搭接：搭接範圍內鋼筋使用量至少為分析值兩倍，且搭接鋼筋面積百分比小於 50%。','SD490W 已乘 ψg 1.08、SD550W 已乘 ψg 1.15。','不同直徑受拉搭接：取大號鋼筋 ℓd 與小號鋼筋 ℓst 的較大值。D39 不可搭接。']},
+ {id:'d',l:'ⓓ 一般搭接',t:'竹節鋼筋受拉搭接長度 ℓst（乙級）— 一般拉力鋼筋 ⓓ',bars:9,fy:FY_ALL,fc:fy=>fcList(fy,210,560),v:r=>r.lapB.g,n:['適用條件同 ⓒ 表。','經現場檢核搭接施工性不佳者，應改用續接器或銲接等方式。']},
+ {id:'col',l:'柱搭接',t:'柱的竹節鋼筋搭接長度 ℓst（乙級搭接）',bars:9,fy:FY_ALL,fc:fy=>fcList(fy,210,490),v:r=>r.lapB.g,n:['除另有註明外，採用乙級拉力搭接。']},
+ {id:'ldc',l:'受壓 ℓdc',t:'竹節鋼筋受壓伸展長度 ℓdc',bars:9,fy:FY_ALL,fc:fy=>fcList(fy,210,560),v:r=>r.ldc,n:['柱主鋼筋在設計載重下只承受壓力時，方可採用本表之值。']},
+ {id:'lsc',l:'受壓搭接',t:"竹節鋼筋受壓搭接長度 ℓsc（fc' ≥ 210）",bars:9,fy:FY_ALL,fc:()=>[210],v:r=>r.lsc,n:['不同直徑之受壓鋼筋搭接時，搭接長度應為大號鋼筋之伸展長度或小號鋼筋之搭接長度兩者之大值。']},
+ {id:'ldh',l:'彎鉤 非耐震',t:'非耐震接頭區 具標準彎鉤竹節鋼筋之受拉伸展長度 ℓdh',bars:9,fy:FY_ALL,fc:fy=>fcList(fy,210,560),v:r=>r.ldhG,n:['使用本表時，垂直彎鉤平面之側向保護層須 ≥ 6.5 cm，且 90° 彎鉤直線延長段保護層 ≥ 5 cm。','不符合上述條件 ×1/0.7；輕質混凝土 ×1.3；環氧樹脂 ×1.2。']},
+ {id:'ldhs',l:'彎鉤 耐震',t:'耐震接頭區 具標準彎鉤竹節鋼筋之受拉伸展長度 ℓdh',bars:9,fy:FY_ALL,fc:fy=>fcList(fy,280,560),v:r=>r.ldhS,k:'ldhS',n:['適用於特殊抗彎矩構架之接頭，彎鉤應置於柱或邊界構件之圍束核心中，入接頭內應 ≥ ℓdh 並延伸至圍束核心遠端。','輕質混凝土 ×1.33。適用於端柱或部份梁筋無法直通者。','紅字格：標準圖表值與公式值不同（標準圖 2800／350／D36 為 30，公式 33）；主畫面取較保守值。']},
+ {id:'ldt',l:'擴頭 ℓdt',t:'耐震接頭區 擴頭竹節鋼筋伸展長度 ℓdt（未計入擴頭厚度）',bars:9,fy:[4200,5000,5600],fc:fy=>fcList(fy,280,560),v:r=>r.ldt,k:'ldt',n:['擴頭使用於受拉竹節鋼筋應符合規範 25.4.4 節之規定。','擴頭鋼筋終止於具橫向圍束之耐震構架接頭核心或同柱塑鉸區時，最小中心距可降至 2.5db，柱筋最小淨保護層可降至 1.5db；終止於接頭內時應延伸至接頭核心另一面。']},
+ {id:'al',l:'90° Aℓ',t:'主筋 90 度標準彎鉤延伸 Aℓ（彎起總高）',n:['主筋彎曲內徑：D10～D25 為 6db，D29～D36 為 8db，D39 以上為 10db；90° 彎鉤直線延伸 12db。','箍筋或肋筋：彎曲內徑 D10～D16 為 4db、D19～D25 為 6db；90° 延伸 6db（D10～D16）／12db（D19～D25）且 ≥ 7.5 cm；135° 延伸 6db ≥ 7.5 cm；180° 延伸 4db ≥ 6.5 cm（耐震彎鉤 6db ≥ 7.5 cm）。']},
+ {id:'wire',l:'麻面鋼線網',t:'麻面鋼線與麻面銲接鋼線網之伸展與搭接長度（fy = 5100）',n:['本表搭接之鋼筋等級修正因數 ψg = 1.10。','待伸展鋼線網間距大於 10 cm。','銲接麻面鋼線網在其伸展長度內需要一根橫交鋼線，且距離臨界斷面至少 5 cm。']}
+];
+function renderStd(){
+ $('tabs').innerHTML=STD.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${t.id===S.tab}">${t.l}</button>`).join('');
+ const t=STD.find(x=>x.id===S.tab)||STD[1];
+ $('stdT').textContent=t.t+'　單位：cm';
+ $('stdN').innerHTML=t.n.map(x=>`<li>${esc(x)}</li>`).join('');
+ const P={light:false,tight:false,epoxy:1,bundle:1,cover:true};
+ if(t.id==='al'){
+  $('std').innerHTML=`<thead><tr><th>號數</th>${BARS.map(b=>`<th>${b.n}<br>${b.k}</th>`).join('')}</tr></thead><tbody><tr><th>Aℓ</th>${BARS.map(b=>`<td class="${b.n===S.bar?'cur':''}">${hook(b).Al.toFixed(1)}</td>`).join('')}</tr></tbody>`;return;
+ }
+ if(t.id==='wire'){
+  const fy=5100,rows=[];
+  const mk=(fc,phi)=>{const db=phi/10,raw=fy/(6.6*Math.sqrt(fc))*db,pw=Math.min(Math.max((fy-2450)/fy,5*db/10),1);
+   return {ld:up(Math.max(raw,30)),st:up(Math.max(1.3*1.1*raw,30)),wld:up(Math.max(raw*pw,20)),wst:up(Math.max(1.3*1.1*raw*pw,20))}};
+  const grp=[['麻面鋼線','伸展 ℓd','ld'],['麻面鋼線','搭接 ℓst','st'],['麻面銲接鋼線網','伸展 ℓd','wld'],['麻面銲接鋼線網','搭接 ℓst','wst']];
+  $('std').innerHTML=`<thead><tr><th>類別</th><th>fc'</th>${WIRE.map(w=>`<th>φ${w}</th>`).join('')}</tr></thead><tbody>`+
+   grp.map(g=>FCS.map((fc,j)=>`<tr${fc===S.fc?' class="cur"':''}><th>${j?'':g[0]+'<small>'+g[1]+'</small>'}</th><td>${fc}</td>${WIRE.map(w=>`<td>${mk(fc,w)[g[2]]}</td>`).join('')}</tr>`).join('')).join('')+'</tbody>';
+  return;
+ }
+ const bs=BARS.slice(0,t.bars);
+ let h=`<thead><tr><th>fy</th><th>fc'</th>${bs.map(b=>`<th>${b.n}<br>${b.k}</th>`).join('')}</tr></thead><tbody>`;
+ for(const fy of t.fy){const fl=t.fc(fy);fl.forEach((fc,j)=>{
+  const here=fy===S.fy&&(fc===S.fc||(t.id==='lsc'&&S.fc>=210));
+  h+=`<tr${here?' class="cur"':''}><th>${j?'':fy}</th><td>${t.id==='lsc'?'≥210':fc}</td>`+bs.map(b=>{
+   let v=t.v(calc(b,fc,fy,P)),ov='';
+   if(t.k){const o=OVR[t.k+'|'+fy+'|'+fc+'|'+b.n];if(o!==undefined&&o!==v){v=o;ov=' ov'}}
+   return `<td class="${here&&b.n===S.bar?'cur':''}${ov}">${v}</td>`}).join('')+'</tr>'})}
+ $('std').innerHTML=h+'</tbody>';
+}
+
+function renderCalc(b,fc,fy,r,st){
+ const db=b.db,sfx=f1(r.sf);const lam=r.lam===1?'':'×0.75';
+ const L=[];
+ L.push(`<h4>受拉伸展長度 <small>（規範 25.4.2.3 簡化式，${db<=1.91?'D19 及較小':'D22 及較大'}）</small></h4>
+ <code>ℓd = fy・ψt・ψe ÷ (${r.ps}・λ・√fc') × db ≥ 30 cm</code>
+ <code>一般 = ${fy}${r.pe[0]!==1?' × '+f1(r.pe[0]):''} ÷ (${r.ps} × √${fc}=${sfx}${lam}) × ${db}${S.tight?' × 1.5':''}${+S.bundle>1?' × '+S.bundle:''} = ${f1(r.raw.g)} → <b>${r.ld.g}</b> cm</code>
+ <code>頂層（ψt 1.3，ψt×ψe ≤ 1.7）= ${f1(r.raw.t)} → <b>${r.ld.t}</b> cm</code>`);
+ L.push(`<h4>受拉搭接長度 <small>（規範表 25.5.2.1）甲級 1.0・ψg・ℓd、乙級 1.3・ψg・ℓd，≥ 30 cm；ψg = ${r.g}</small></h4>
+ <code>乙級一般 = 1.3 × ${r.g} × ${f1(r.raw.g)} = ${f1(1.3*r.g*r.raw.g)} → <b>${b.n==='D39'?'不可搭接':r.lapB.g}</b>${b.n==='D39'?'':' cm'}</code>`);
+ L.push(`<h4>受壓伸展長度 <small>（規範 25.4.9）取 0.075・fy・db ÷ (λ・√fc') 與 0.0044・fy・db 的大值，≥ 20 cm</small></h4>
+ <code>= max(${f1(r.c1)}, ${f1(r.c2)}) → <b>${r.ldc}</b> cm</code>`);
+ L.push(`<h4>受壓搭接長度 <small>（規範 25.5.5.1）fy ≤ 4200：0.0073・fy・db；4200～5600：(0.013・fy − 24)・db；≥ 30 cm；fc' &lt; 210 再 ×4/3</small></h4>
+ <code>= ${f1(r.lscR)} → <b>${r.lsc}</b> cm</code>`);
+ L.push(`<h4>彎鉤錨定長度・一般 <small>（規範 25.4.3.5 簡便公式）0.075・ψe・fy・db ÷ √fc' × 0.7（保護層足夠），≥ 8db 且 ≥ 15 cm</small></h4>
+ <code>= 0.075 × ${fy}${r.eh>1?' × 1.2':''} × ${db} ÷ √${r.capFc}${lam}${S.cover?' × 0.7':''} = ${f1(r.hBase*(S.cover?0.7:1))}；8db = ${f1(8*db)} → <b>${r.ldhG}</b> cm</code>`);
+ L.push(`<h4>彎鉤錨定長度・主要公式 <small>（規範 25.4.3.1，與 ACI 318-19 相同）fy・ψe・ψr・ψo・ψc ÷ (23・λ・√fc') × db^1.5（MPa、mm），≥ 8db 且 ≥ 15 cm</small></h4>
+ <code>ψc = ${r.psc.toFixed(3)}、ψo = 1、ψr = 1.0（有箍筋圍束）～1.6 → <b>${r.main[0]}～${r.main[1]}</b> cm</code>`);
+ L.push(`<h4>彎鉤錨定長度・耐震接頭 <small>（規範 18.5.5.1）0.06・fy・db ÷ (λ・√fc')，≥ 8db 且 ≥ 15 cm（輕質 ≥ 10db 且 ≥ 19 cm），並取與一般值的較大者</small></h4>
+ <code>= ${f1(r.sR)} → <b>${r.ldhS}</b> cm${r.ovr&&r.ovr.includes('ldhS')?'（標準圖表值）':''}</code>`);
+ if(fy>=4200)L.push(`<h4>擴頭鋼筋 ℓdt <small>（標準圖耐震接頭區，規範 25.4.4）0.06・fy・db ÷ √fc'，≥ 8db 且 ≥ 15 cm</small></h4><code>→ <b>${r.ldt}</b> cm</code>`);
+ L.push(`<h4>保護層</h4><code>規範表 20.5.1.3.1（場鑄、無預力混凝土）</code>`);
+ L.push(`<h5>規範依據</h5><ul>
+ <li>建築物混凝土結構設計規範（內政部 112 年 8 月修正、113 年 1 月 1 日生效）第 20.5、25.4、25.5 節，耐震接頭見第 18.5.5 節。</li>
+ <li>結構標準圖 S0-3「鋼筋伸展與搭接（一）」、S0-4「鋼筋伸展與搭接（二）」（上述表單採用建築物混凝土結構設計規範 113 年版，2025/8/13）。</li>
+ <li>√fc' 最多算到 26.5（fc' 700）；ψt × ψe 最多 1.7；結果無條件進位到整數公分（與標準圖表格相同）。</li>
+ <li>鋼筋直徑 db：D10 0.953、D13 1.27、D16 1.59、D19 1.91、D22 2.22、D25 2.54、D29 2.87、D32 3.22、D36 3.58、D39 3.94 cm。</li>
+ <li>本工具以上列公式重算標準圖全部表格，821 格中 818 格相同；耐震 ℓdh 與擴頭 ℓdt 的 D36 有 3 格不同，主畫面取標準圖與公式中較長者。</li></ul>
+ <h5>與國際規範（美國 ACI 318-19）對照</h5><ul>
+ <li>公式相同：6.6、5.3 是 ACI 的 25、20（英制 psi）換成 kgf/cm²；頂層 1.3、環氧樹脂 1.2／1.5、輕質 0.75 都一樣。</li>
+ <li>不同：ACI 把高強度鋼筋放大係數 ψg 乘在伸展長度；台灣只乘在搭接長度，SD490W 1.08、SD550W 1.15（標準圖表值反推）。</li>
+ <li>彎鉤：ACI 318-19 只有「主要公式」（25.4.3.1）；台灣另保留舊版簡便公式（25.4.3.5），算出來較短，一般標準圖多採用。</li>
+ <li>保護層：ACI 為 3/4"、1.5"、2"、3"（19、38、51、76 mm），台灣取整數 20、40、50、75 mm，另加海水環境 100 mm。</li></ul>`);
+ $('calc').className='calc';$('calc').innerHTML=L.join('');
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-b],[data-f],[data-y],[data-t],[data-row]');if(!t)return;
+ if(t.dataset.b){S.bar=t.dataset.b;S.fy=S.bar==='D10'?2800:4200}
+ else if(t.dataset.f)S.fc=+t.dataset.f;
+ else if(t.dataset.y)S.fy=+t.dataset.y;
+ else if(t.dataset.t)S.tab=t.dataset.t;
+ else if(t.dataset.row){S.bar=t.dataset.row}
+ render();
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-row]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.bar=t.dataset.row;render()}});
+$('fcIn').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>=140&&v<=700){S.fc=v;render()}else if(e.target.value){$('fcMsg').textContent='請輸入 140～700'}});
+$('oTight').addEventListener('change',e=>{S.tight=e.target.checked;render()});
+$('oEpoxy').addEventListener('change',e=>{S.epoxy=+e.target.value;render()});
+$('oBundle').addEventListener('change',e=>{S.bundle=+e.target.value;render()});
+$('oLight').addEventListener('change',e=>{S.light=e.target.checked;render()});
+$('oCover').addEventListener('change',e=>{S.cover=e.target.checked;render()});
+$('reset').addEventListener('click',()=>{S=Object.assign({},DEF);render()});
+$('mbBtn').addEventListener('click',()=>$('ctl').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}));
+
+// ===== 動態圖例 =====
+const LG={lap:'g',hook:'g',cov:''};
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" ${a}>${t}</text>`;
+const dimH=(x1,x2,y,t,up=true)=>`<path class="dm" d="M${x1} ${y-6}V${y+6}M${x2} ${y-6}V${y+6}M${x1} ${y}H${x2}"/><path class="ah" d="M${x1} ${y}l8 -4v8zM${x2} ${y}l-8 -4v8z"/>`+T((x1+x2)/2,up?y-9:y+20,t,'text-anchor="middle" class="lv"');
+const dimV=(x,y1,y2,t,left=true)=>`<path class="dm" d="M${x-6} ${y1}H${x+6}M${x-6} ${y2}H${x+6}M${x} ${y1}V${y2}"/><path class="ah" d="M${x} ${y1}l-4 8h8zM${x} ${y2}l-4 -8h8z"/>`+T(left?x-10:x+10,(y1+y2)/2+5,t,`text-anchor="${left?'end':'start'}" class="lv"`);
+
+function drawLap(b,r){
+ const top=LG.lap==='t',L=top?r.lapB.t:r.lapB.g,el=$('lgLap');
+ if(b.n==='D39'){el.innerHTML=T(330,110,'D39（#12）依標準圖不可搭接，請改用續接器或銲接','text-anchor="middle" class="lv"');return}
+ const y1=80,y2=190,a=70,w=170,g=110;
+ const bar=(x1,x2,y)=>`<path class="rb an" pathLength="1" d="M${x1} ${y}H${x2}"/>`;
+ const bar2=(x1,xc,x2,y)=>`<path class="rb rb2 an" pathLength="1" d="M${x1} ${y-16}H${xc}L${xc+18} ${y}H${x2}"/>`;
+ el.innerHTML=
+  bar(10,a+w,y1)+bar2(a,a+w,650,y1)+
+  bar(10,a+w+g+w,y2)+bar2(a+w+g,a+w+g+w,650,y2)+
+  `<rect class="lz" x="${a}" y="${y1-26}" width="${w}" height="36" rx="8"/><rect class="lz" x="${a+w+g}" y="${y2-26}" width="${w}" height="36" rx="8"/>`+
+  dimH(a,a+w,y1-40,`ℓst = ${L} cm`)+dimH(a+w,a+w+g,y2-38,`≥ 0.5ℓst = ${Math.ceil(L/2)} cm`)+`<path class="dm" d="M${a+w} ${y1+6}V${y2-30}" stroke-dasharray="3 4"/>`+
+  dimH(a+w+g,a+w+g+w,y2+30,`ℓst = ${L} cm`,false)+
+  dimV(600,y1,y2,'b',false)+
+  T(10,262,'相鄰鋼筋搭接以錯開為原則；b＝鋼筋間距，ℓst＝鋼筋之搭接長度','class="cap cpl"');
+}
+function drawHookJ(b,r,h){
+ const m=LG.hook,el=$('lgHook');
+ const cf=330,cb=490,yT=70,yB=210,L=m==='h'?r.ldt:m==='s'?r.ldhS:r.ldhG;
+ const xo=m==='s'?cb-22:cb-34;           // 耐震：延伸到圍束核心遠端
+ const rr=16;
+ let s=`<rect class="col" x="${cf}" y="20" width="${cb-cf}" height="250"/>`+T((cf+cb)/2,262,'柱','text-anchor="middle" class="cap"');
+ s+=`<path class="bm" d="M0 40H${cf}M0 240H${cf}"/>`;
+ for(let x=40;x<cf;x+=36)s+=`<path class="st" d="M${x} ${yT-8}V${yB+8}"/>`;
+ if(m==='h'){
+  s+=`<path class="rb an" pathLength="1" d="M10 ${yT}H${xo}"/><path class="rb an" pathLength="1" d="M10 ${yB}H${xo}"/>`+
+   `<rect class="hd2" x="${xo}" y="${yT-12}" width="7" height="24" rx="2"/><rect class="hd2" x="${xo}" y="${yB-12}" width="7" height="24" rx="2"/>`;
+ }else{
+  s+=`<path class="rb an" pathLength="1" d="M10 ${yT}H${xo-rr}A${rr} ${rr} 0 0 1 ${xo} ${yT+rr}V${yT+86}"/>`+
+   `<path class="rb an" pathLength="1" d="M10 ${yB}H${xo-rr}A${rr} ${rr} 0 0 0 ${xo} ${yB-rr}V${yB-86}"/>`+
+   dimV(xo-26,yT,yT+86,`Aℓ = ${h.Al} cm`,true);
+ }
+ s+=dimH(cf,xo+(m==='h'?7:0),18+8,`${m==='h'?'ℓdt':'ℓdh'} = ${L} cm`);
+ s+=`<path class="dm" d="M${xo} ${yB+30}H${cb}"/>`+T(xo-4,yB+52,m==='s'?'延伸到圍束核心遠端':'≥ 5 cm','text-anchor="start" class="lv"');
+ // 斷面
+ const sx=550,sy=120;
+ s+=`<rect class="col" x="${sx}" y="${sy}" width="80" height="80"/><rect class="st2" x="${sx+12}" y="${sy+12}" width="56" height="56" rx="4"/><circle class="dot" cx="${sx+20}" cy="${sy+20}" r="5"/>`+
+  dimH(sx,sx+20,sy-8,'≥ 6.5 cm')+T(sx+40,sy+104,'柱斷面','text-anchor="middle" class="cap"');
+ const cap={g:'非耐震接頭：彎鉤直線延長段置於柱圍束區內，保護層 ≥ 5 cm、側面保護層 ≥ 6.5 cm',s:'耐震接頭：彎鉤應彎進柱圍束核心，入接頭 ≥ ℓdh 並延伸至圍束核心遠端',h:'擴頭鋼筋：終止於接頭時應延伸至接頭核心另一面；ℓdt 不含擴頭厚度'}[m];
+ s+=T(0,296,cap,'class="cap cpl"');
+ el.innerHTML=s;
+}
+function drawStdHook(b,h){
+ const db=b.db,el=$('lgStd'),i=h.i,ok=h.stOK;
+ const p=(d)=>`<path class="rb an" pathLength="1" d="${d}"/>`;
+ const lead=(x1,y1,x2,y2,t,anc='start')=>`<path class="dm" d="M${x1} ${y1}L${x2} ${y2}"/><circle class="ah" cx="${x1}" cy="${y1}" r="2.5"/>`+T(x2+(anc==='start'?4:-4),y2+5,t,`text-anchor="${anc}" class="lv"`);
+ const Dm=fU(h.Dm*db),Ds=fU(h.Ds*db);
+ let s=T(20,24,'主筋','class="hdr"')+T(360,24,'箍筋或肋筋','class="hdr"');
+ s+=T(30,54,'90° 彎鉤','class="cap"')+p('M30 82H150A16 16 0 0 1 166 98V200');
+ s+=dimV(196,79,200,`Aℓ = ${h.Al} cm`,false);
+ s+=dimV(140,98,200,`12db = ${fU(12*db)}`,true);
+ s+=lead(160,90,214,62,`D = ${h.Dm}db = ${Dm}`);
+ s+=T(30,240,'180° 彎鉤','class="cap"')+p('M30 266H140A22 22 0 0 1 140 310H100');
+ s+=dimH(100,140,330,`4db≥6.5 → ${fU(Math.max(4*db,6.5))}`,false);
+ s+=dimV(186,269,307,`D = ${Dm}`,false);
+ if(ok){
+  s+=T(370,54,`90° 彎鉤（${i<=2?'6db ≥ 7.5':'12db'}）`,'class="cap"')+p('M370 82H470A12 12 0 0 1 482 94V162');
+  s+=dimV(504,94,162,`ℓext = ${fU(i<=2?Math.max(6*db,7.5):12*db)}`,false);
+  s+=lead(474,88,436,122,`D = ${h.Ds}db = ${Ds}`,'end');
+  s+=T(370,212,'135° 耐震彎鉤','class="cap"')+p('M370 238H470A14 14 0 1 1 460 262L428 294');
+  s+=`<path class="dm" d="M470 272L438 304"/><path class="ah" d="M470 272l-8 2 6 6zM438 304l8 -2 -6 -6z"/>`+T(470,330,`6db≥7.5 → ${fU(Math.max(6*db,7.5))}`,'text-anchor="middle" class="lv"');
+  s+=lead(480,250,548,228,`D = ${Ds}`);
+  s+=T(370,354,`180°：4db≥6.5 → ${fU(Math.max(4*db,6.5))}（耐震 6db≥7.5）`,'class="cap cpl"');
+ }else s+=T(370,120,'標準圖箍筋彎鉤只列 D10～D25','class="cap"');
+ el.innerHTML=s;
+}
+const COVT=[
+ {k:'a',t:'不受風雨侵襲且不接觸土壤者',r:[['≦ D16',[2.0,4.0,2.0,4.0,1.5,null]],['D19～D36',[2.0,4.0,4.0,4.0,2.0,null]]]},
+ {k:'b',t:'受風雨侵襲或與土壤接觸者',r:[['≦ D16',[4.0,null,4.0,4.0,4.0,null]],['D19～D36',[5.0,null,5.0,5.0,5.0,null]]]},
+ {k:'c',t:'直接澆置於土壤或岩石或經常與水及土壤接觸者',r:[['',[7.5,null,null,7.5,null,7.5]]]},
+ {k:'d',t:'土壤接觸者與海水或腐蝕性環境接觸',r:[['',[10.0,null,null,10.0,null,null]]]}];
+function drawCov(b){
+ const big=BARS.indexOf(b)>2,f=LG.cov,el=$('lgCov');
+ const M=(x,y,k,dir)=>{const [dx,dy]={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[dir];const cx=x-dx*34,cy=y-dy*34;
+  return `<g class="mk k-${k==='b*'?'s':k[0]}${f&&f!==k[0]?' dim':''}"><path d="M${x-dx*23} ${y-dy*23}L${x-dx*4} ${y-dy*4}"/><path class="ah2" d="M${x} ${y}L${x-dx*9-dy*4} ${y-dy*9-dx*4}L${x-dx*9+dy*4} ${y-dy*9+dx*4}z"/><circle cx="${cx}" cy="${cy}" r="11"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle">${k}</text></g>`};
+ const R2=(x,y,w,h)=>`<rect class="cn2" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ let s=`<g transform="translate(0,34)"><path class="gd" d="M0 330H150M650 330H725M735 330H780"/>`;
+ for(let x=4;x<150;x+=14)s+=`<path class="ht" d="M${x} 330l-8 10"/>`;for(let x=658;x<780;x+=14)s+=`<path class="ht" d="M${x} 330l-8 10"/>`;
+ s+=`<path class="cn" d="M300 120H500M250 120H300M250 120V96M240 220H640M240 220V194M300 120V330M500 120V220M470 220V330M640 220V455M170 330H640M640 240H740M740 240V252M400 330V420M370 110V40H460V110M365 110H465M650 350H730M730 290V402"/>`;
+ s+=R2(150,330,25,140)+R2(160,420,490,32)+`<rect class="pit" x="192" y="425" width="88" height="22"/>`+R2(225,452,12,44)+R2(555,452,12,44)+R2(702,402,56,22);
+ s+=T(415,60,'水箱','class="rm" text-anchor="middle"')+T(305,100,'屋頂','class="rm" text-anchor="middle"')+T(275,172,'陽台','class="rm" text-anchor="middle"')+T(395,168,'室內','class="rm" text-anchor="middle"')+T(545,308,'室內','class="rm" text-anchor="middle"')+T(607,200,'露台','class="rm" text-anchor="middle"')+T(765,232,'雨遮','class="rm" text-anchor="middle"')+T(210,250,'室外','class="rm" text-anchor="middle"')+T(265,395,'地下室內','class="rm" text-anchor="middle"')+T(420,442,'筏式基礎','class="rm" text-anchor="middle"')+T(270,496,'基樁','class="rm" text-anchor="middle"')+T(752,450,'柱基腳','class="rm" text-anchor="middle"')+T(690,343,'地（繫）梁','class="rm" text-anchor="middle"')+T(162,395,'連續壁','class="rm" text-anchor="middle" style="writing-mode:vertical-rl;letter-spacing:2px"');
+ s+=M(415,35,'b*','d')+M(465,75,'b','l')+M(445,105,'b','d')+M(375,92,'b','l');
+ s+=M(265,115,'b','d')+M(245,108,'b','r')+M(345,115,'b*','d')+M(505,155,'b','l');
+ s+=M(305,175,'a','l')+M(295,145,'b','r')+M(470,125,'a','u');
+ s+=M(235,207,'b','r')+M(270,225,'b','u');
+ s+=M(445,215,'a','d')+M(572,215,'b*','d')+M(400,225,'a','u')+M(520,225,'a','u');
+ s+=M(645,295,'b','l')+M(635,265,'a','r')+M(715,235,'b*','d')+M(715,245,'b','u');
+ s+=M(200,325,'b*','d')+M(295,290,'b','r')+M(585,325,'a','d')+M(440,335,'a','u');
+ s+=M(180,375,'c','l')+M(395,385,'a','r')+M(145,390,'c','r')+M(630,375,'a','r')+M(645,410,'c','l');
+ s+=M(520,415,'a','d')+M(236,436,'b','l')+M(400,452,'c','u')+M(225,480,'c','r');
+ s+=M(712,355,'c','u')+M(712,424,'c','u')+M(735,380,'c','l');
+ s+='</g>';
+ el.innerHTML=s;
+ const cols=['版、牆、格柵及擋版','無梁版','剪力牆','梁、柱及基腳（含基礎版）','薄殼及摺版','基樁及連續壁'];
+ $('covTb').innerHTML=`<thead><tr><th colspan="2">狀況</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+
+  COVT.map(g=>g.r.map((row,j)=>{const cur=(g.r.length===1)||(big?j===1:j===0);return `<tr class="${cur?'cur':''}${f&&f!==g.k?' dimr':''}">${j?'':`<th rowspan="${g.r.length}" class="k-${g.k}">${g.k}</th>`}<td class="lt">${j?'':g.t}${row[0]?`<small>${row[0]}</small>`:''}</td>${row[1].map(v=>`<td>${v==null?'—':v.toFixed(1)}</td>`).join('')}</tr>`}).join('')).join('')+'</tbody>';
+ document.querySelectorAll('[data-cov]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cov===f));
+}
+function drawLegends(b,r,h){
+ document.querySelectorAll('[data-lap]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lap===LG.lap));
+ document.querySelectorAll('[data-hk]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hk===LG.hook));
+ drawLap(b,r);drawHookJ(b,r,h);drawStdHook(b,h);drawCov(b);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-lap],[data-hk],[data-cov]');if(!t)return;
+ if(t.dataset.lap)LG.lap=t.dataset.lap;
+ if(t.dataset.hk)LG.hook=t.dataset.hk;
+ if(t.dataset.cov!==undefined)LG.cov=LG.cov===t.dataset.cov?'':t.dataset.cov;
+ render();
+});
+
+render();
+}
+
+
+
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
