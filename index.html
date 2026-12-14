@@ -58,7 +58,7 @@ main.wrap{padding-top:28px;padding-bottom:20px;display:grid;gap:20px}
 #ctl>h2{margin:0 0 22px;font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:700}
 #ctl>h2 span{color:var(--mute)}
 .cg{display:grid;gap:24px 32px}
-@media(min-width:960px){.cg{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.85fr)}}
+@media(min-width:960px){.cg{grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) minmax(0,1.1fr)}}
 .cg h3{font-size:16px;margin:0 0 10px;font-weight:700}
 .cg h3 small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .seg{display:grid;gap:8px}
@@ -97,9 +97,9 @@ label.lb{display:block;font-size:15px;font-weight:600;margin:8px 0 6px}
  <h2>選擇條件</h2>
  <div class="cg">
   <div><h3>鋼筋號數</h3><div id="bars" class="seg"></div></div>
+  <div><h3>鋼筋強度 fy<small>D10 自動選 SD280，其他選 SD420W</small></h3><div id="fys" class="seg"></div></div>
   <div><h3>混凝土強度 fc'<small>kgf/cm²，看結構圖一般說明</small></h3><div id="fcs" class="seg"></div>
    <div class="other"><label for="fcIn">其他</label><input id="fcIn" type="number" inputmode="numeric" min="140" max="700" step="5" placeholder="例 315"><span id="fcMsg"></span></div></div>
-  <div><h3>鋼筋強度 fy<small>D10 自動選 SD280，其他選 SD420W</small></h3><div id="fys" class="seg"></div></div>
  </div>
  <div class="spw">
   <details class="sp" id="spD"><summary class="pill">特殊條件（一般不用改）</summary>
