@@ -132,8 +132,8 @@ label.lb{display:block;font-size:15px;font-weight:600;margin:8px 0 6px}
 <style>
 #res{display:grid;gap:20px}
 @media(min-width:900px){#res{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}#res>.full{grid-column:1/-1}}
-.lab{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
-.lab::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--dot,var(--sage))}
+.lab{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:700;color:var(--ink);display:block;position:relative;padding-left:21px}
+.lab::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--dot,var(--sage))}
 .card h2.t{margin:6px 0 0 21px;font-size:15px;line-height:1.5;font-weight:400;color:var(--mute)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px;text-align:center}
 .pair>div+div{border-left:1px solid var(--line)}
@@ -197,9 +197,9 @@ svg.hd .dim{stroke:var(--mute);stroke-width:1;fill:none}
   <p class="lab">彎鉤錨定長度 ℓdh・擴頭 ℓdt</p><h2 class="t">ℓdh：從柱面（臨界斷面）量到彎鉤外緣；ℓdt：擴頭鋼筋伸展長度（不含擴頭厚度）；Aℓ：90° 彎鉤彎起總高。</h2>
   <div class="hgrid">
    <div>
-    <div class="pair trio"><div class="st"><small>ℓdh 一般（非耐震接頭）</small><div class="num" id="hG"></div><div class="d" id="hGd"></div></div>
-    <div class="st"><small class="sei">ℓdh 耐震接頭</small><div class="num" id="hS"></div><div class="d" id="hSd"></div></div><div class="st"><small>ℓdt 擴頭鋼筋</small><div class="num" id="hT"></div><div class="d" id="hTd"></div></div></div>
-    <label class="hk"><input type="checkbox" id="oCover" checked><span><b>彎鉤在柱內，側面保護層 ≥ 6.5 cm、90° 彎鉤延伸段保護層 ≥ 5 cm</b><small>沒做到時取消勾選：一般值會 ÷0.7（約加長 43%）</small></span></label>
+    <div class="pair trio"><div class="st"><small>ℓdh 一般<br>（非耐震接頭）</small><div class="num" id="hG"></div><div class="d" id="hGd"></div></div>
+    <div class="st"><small class="sei">ℓdh<br>耐震接頭</small><div class="num" id="hS"></div><div class="d" id="hSd"></div></div><div class="st"><small>ℓdt<br>擴頭鋼筋</small><div class="num" id="hT"></div><div class="d" id="hTd"></div></div></div>
+    <label class="hk"><input type="checkbox" id="oCover" checked><span><b><span class="ph">彎鉤在柱內，</span><span class="ph">側面保護層 ≥ 6.5 cm、</span><span class="ph">90° 彎鉤延伸段保護層 ≥ 5 cm</span></b><small><span class="ph">沒做到時取消勾選：</span><span class="ph">一般值會 ÷0.7（約加長 43%）</span></small></span></label>
     <p class="note" id="hNote"></p>
    </div>
    <div>
@@ -275,7 +275,7 @@ ul.plain{padding-left:20px;font-size:15px;color:var(--mute);margin:0}
 ul.plain li{margin:6px 0}
 </style>
 <div class="wrap wide">
- <details class="blk" open id="allD"><summary>全部號數對照表（<span id="allT"></span>）</summary>
+ <details class="blk" open id="allD"><summary><span><span class="ph">全部號數對照表</span><span class="ph">（<span id="allT"></span>）</span></span></summary>
   <div><div class="scroll"><table id="all" class="stick"></table></div>
   <p class="foot">單位 cm，已無條件進位、已套用特殊條件。點一列可切換號數。D39 依標準圖不可搭接。</p></div>
  </details>
@@ -314,7 +314,7 @@ footer .co .ver{display:block;margin-top:6px;font-size:12px;letter-spacing:.02em
 </style>
 <footer class="wrap">
  <p class="warn">本表依規範標準情況計算，供工地快速核對。<b>結構圖或標準圖另有註明時，以圖說為準</b>；有疑問請洽設計單位。</p>
- <div class="co"><b>逕生聯合建築師事務所</b><small>Occur Architecture and Associates</small><small class="ver">版次 v1.0・改版日期 2026-12-14</small></div>
+ <div class="co"><b>逕生聯合建築師事務所</b><small>Occur Architecture and Associates</small><small class="ver">版次 v1.2・改版日期 2026-12-14</small></div>
 </footer>
 <div id="mbar"><div><b id="mbT"></b><br><span id="mbS"></span></div><button type="button" id="mbBtn">改條件</button></div>
 
@@ -387,6 +387,36 @@ table.cvt .ls{display:none}
 @media(max-width:600px){table.cvt .lf{display:none}table.cvt .ls{display:inline}table.cvt th,table.cvt td{padding:7px 3px;font-size:12.5px}table.cvt thead th{line-height:1.3;white-space:nowrap}table.cvt td.lt{font-size:12.5px;min-width:5.5em}table.cvt td.lt small{display:block}table.cvt td.lt small{font-size:12px}}
 table.cvt td.lt small{display:block;color:var(--ci);font-weight:600}
 table.cvt tr.dimr{opacity:.35}
+</style>
+<style>
+p,li,.note,.cap2,h2.t,.hk span,.foot,.st small,.rows span,.cov small,.cov b,.calc h4,summary{text-wrap:pretty;line-break:strict}
+.ph{display:inline-block}
+.pz{display:inline}
+.hk b,.hk small{display:block}
+@media(max-width:600px){
+ body{font-size:16px}
+ .pz{display:inline-block}
+ .lab{font-size:21px}
+ .trio .st small{font-size:11.5px;white-space:nowrap;min-height:2.8em}
+ .card h2.t{font-size:14px;margin-left:21px}
+ .note,.cap2{font-size:13.5px;line-height:1.65}
+ .hk{font-size:14px;padding:12px 14px}
+ .hk small{font-size:12.5px;margin-top:2px}
+ .st small{font-size:12.5px;line-height:1.35;min-height:2.7em;display:flex;align-items:flex-end;justify-content:center}
+ .pair .st .d{font-size:12px}
+ .trio .num{font-size:30px}
+ #all{font-size:13px}
+ #all th,#all td{padding:7px 2px}
+ #all thead th{font-size:12px;line-height:1.3;white-space:nowrap}
+ #all tbody th{font-size:13px}
+ details.blk>summary{font-size:16px}
+ .rows span,.rows b{font-size:14px}
+ .rows span strong{font-size:17px}
+ .cov b{font-size:14.5px}.cov small{font-size:12.5px}
+ .calc code{font-size:12.5px}
+ .calc h4{font-size:14px}.calc h4 small{display:block;font-size:12.5px}
+ #mbar span{font-size:12.5px}
+}
 </style>
 <script>
 
@@ -521,10 +551,12 @@ function render(){
  $('cov').innerHTML=cov.map(c=>`<div><span><b>${c[0]}</b><small>${c[1]}</small></span><span class="v"><strong>${c[2]/10}</strong> cm<small>${c[2]} mm</small></span></div>`).join('');
  // 對照表
  $('allT').textContent=`fc' ${fc}・${st.n}`;
- $('all').innerHTML=`<thead><tr><th rowspan="2">號數</th><th colspan="2">伸展 ℓd</th><th colspan="2">搭接 ℓst（乙級）</th><th colspan="2">受壓</th><th colspan="2">彎鉤 ℓdh</th></tr><tr><th>一般</th><th>頂層</th><th>一般</th><th>頂層</th><th>ℓsc 搭接</th><th>ℓdc 伸展</th><th>一般</th><th>耐震</th></tr></thead><tbody>`+
+ $('all').innerHTML=`<thead><tr><th rowspan="2">號數</th><th colspan="2">伸展<br>ℓd</th><th colspan="2">搭接 ℓst<br>（乙級）</th><th colspan="2">受壓<br>ℓsc／ℓdc</th><th colspan="2">彎鉤<br>ℓdh</th></tr><tr><th>一般</th><th>頂層</th><th>一般</th><th>頂層</th><th>ℓsc<br>搭接</th><th>ℓdc<br>伸展</th><th>一般</th><th>耐震</th></tr></thead><tbody>`+
   BARS.map(bb=>{const q=calc(bb,fc,fy,o),no=bb.n==='D39';return `<tr data-row="${bb.n}" class="${bb.n===S.bar?'cur':''}" tabindex="0"><th>${bb.n}<small>${bb.k}</small></th><td>${q.ld.g}</td><td>${q.ld.t}</td><td>${no?'—':q.lapB.g}</td><td>${no?'—':q.lapB.t}</td><td>${q.lsc}</td><td>${q.ldc}</td><td>${q.ldhG}</td><td>${q.ldhS}</td></tr>`}).join('')+'</tbody>';
  renderStd();
  drawLegends(b,r,h);
+ nbsp(document.body);
+ phrase();
  renderCalc(b,fc,fy,r,st);
  save();
 }
@@ -764,6 +796,29 @@ document.addEventListener('click',e=>{
  render();
 });
 
+
+const PZSEL='.lab,.note,.cap2,h2.t,.foot,footer .warn,.tip,.cov small,.cov b,.rows span small,#stdN li,ul.plain li,.hk small';
+const PZRE=/[（「『]*[^，、；：。！？・（「『]+[，、；：。！？・]*[」）』]*[，、；：。！？]*|[（「『，、；：。！？・」）』]+/g;
+function phrase(){
+ document.querySelectorAll(PZSEL).forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('.pz,.ph,svg,script,style')?2:(n.nodeValue.trim()?1:2)});
+  const list=[];let n;while(n=w.nextNode())list.push(n);
+  list.forEach(n=>{
+   const v=n.nodeValue,m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);const parts=m[2].match(PZRE)||[m[2]];
+   const f=document.createDocumentFragment();
+   if(m[1])f.appendChild(document.createTextNode(m[1]));
+   const add=t=>{const sp=document.createElement('span');sp.className='pz';sp.textContent=t;f.appendChild(sp)};
+   parts.forEach(t=>{if(t.length>14&&/ \S/.test(t)){t.split(/ (?=\S)/).forEach((x,k)=>{if(k)f.appendChild(document.createTextNode(' '));add(x)})}else add(t)});
+   if(m[3])f.appendChild(document.createTextNode(m[3]));
+   n.parentNode.replaceChild(f,n);
+  });
+ });
+}
+function nbsp(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,svg')?2:1});
+ const re1=/(\d)\s+(cm|mm|db|kgf)/g,re2=/([≥≤=÷×→～＝])\s+(?=\S)/g,re3=/(\S)\s+([=→＝])/g;
+ let n;while(n=w.nextNode()){const v=n.nodeValue,t=v.replace(re1,'$1 $2').replace(re2,'$1 ').replace(re3,'$1 $2');if(t!==v)n.nodeValue=t}
+}
 render();
 }
 
